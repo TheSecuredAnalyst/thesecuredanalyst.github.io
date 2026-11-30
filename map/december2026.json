@@ -1,0 +1,505 @@
+{
+  "month": "December 2026",
+  "stateId": "december2026",
+  "themes": {
+    "transform": "Transformation"
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "1 Dec",
+      "dow": "Tuesday",
+      "theme": "transform",
+      "title": "Behold, a New Thing",
+      "verse": "Isaiah 43:18–19",
+      "verseText": "God promises a way through the wilderness and streams in dry ground.",
+      "focus": "Write one sentence about what you want God to transform in you this December.",
+      "reflection": "November gave you eight days of practice. Return to one moment when Scripture changed what you did, even slightly. That small response shows you where to begin again.",
+      "questions": [
+        "What from those eight days is worth carrying forward?"
+      ],
+      "prayer": "Father, help me see Your work and respond to it today.",
+      "declaration": "I am attentive to the new work God is doing in me."
+    },
+    {
+      "day": 2,
+      "date": "2 Dec",
+      "dow": "Wednesday",
+      "theme": "transform",
+      "title": "A Renewed Mind",
+      "verse": "Romans 12:1–2",
+      "verseText": "Paul calls believers to be transformed by the renewing of their minds.",
+      "focus": "Write down one career fear and one piece of evidence you can test this week.",
+      "reflection": "A job title can change before the thoughts beneath it do. Notice the story you tell yourself when you consider a new role. Let Scripture and honest evidence both speak to it.",
+      "questions": [
+        "What thought shaped my decisions today?"
+      ],
+      "prayer": "Lord, renew my mind and teach me to choose with wisdom.",
+      "declaration": "God is renewing my mind as I learn to discern His will."
+    },
+    {
+      "day": 3,
+      "date": "3 Dec",
+      "dow": "Thursday",
+      "theme": "transform",
+      "title": "How You See Yourself",
+      "verse": "Numbers 13:25–33",
+      "verseText": "The scouts saw themselves as grasshoppers beside the people of the land.",
+      "focus": "List one skill gap and one example of work that transfers to your intended role.",
+      "reflection": "The scouts saw real obstacles, then made their size the measure of their identity. A career change can bring the same temptation. Look directly at the gap and name the experience you already bring.",
+      "questions": [
+        "Where did I shrink something I had to offer?"
+      ],
+      "prayer": "Father, give me humility about my gaps and courage to use what You have given me.",
+      "declaration": "I can name the obstacles and bring the experience God has given me."
+    },
+    {
+      "day": 4,
+      "date": "4 Dec",
+      "dow": "Friday",
+      "theme": "transform",
+      "title": "A Sound Mind at Home",
+      "verse": "2 Timothy 1:6–7",
+      "verseText": "God gives a spirit of power, love, and self-control.",
+      "focus": "Choose one sentence you can use when you feel rushed, such as “Give me a moment to calm down.”",
+      "reflection": "A child learns what self-control looks like by watching a grown-up practise it while tired. A pause before your next instruction can change the tone of the room.",
+      "questions": [
+        "When did my response help my child feel safe enough to listen?"
+      ],
+      "prayer": "Lord, let Your love shape my voice and steady my reactions.",
+      "declaration": "I can respond to my child with love and self-control."
+    },
+    {
+      "day": 5,
+      "date": "5 Dec",
+      "dow": "Saturday",
+      "theme": "transform",
+      "title": "Greatness That Serves",
+      "verse": "Matthew 20:25–28",
+      "verseText": "Jesus describes greatness through service and gives His own life as the example.",
+      "focus": "Ask one potential customer what they have already tried to solve a recurring problem.",
+      "reflection": "Business begins with attention to someone else's burden. Ask a person about the problem in their words. Listen for what it costs them in time, frustration, or missed opportunities.",
+      "questions": [
+        "What surprised me when I listened?"
+      ],
+      "prayer": "Jesus, make me attentive to the people I want to serve.",
+      "declaration": "I will listen carefully and serve willingly."
+    },
+    {
+      "day": 6,
+      "date": "6 Dec",
+      "dow": "Sunday",
+      "theme": "transform",
+      "title": "Write the Vision Plainly",
+      "verse": "Habakkuk 2:1–3",
+      "verseText": "Habakkuk is told to write the vision clearly and wait for its appointed time.",
+      "focus": "Describe one career direction and why it matters in two sentences.",
+      "reflection": "Habakkuk receives a message for a people living with uncertainty. Take that patience into your own planning. A short sentence about the work you want to do gives you something you can revisit after new evidence.",
+      "questions": [
+        "Could someone who knows me repeat my direction back to me?"
+      ],
+      "prayer": "Father, give me clarity and the patience to revise my plans.",
+      "declaration": "I can make my direction clear and remain open to correction."
+    },
+    {
+      "day": 7,
+      "date": "7 Dec",
+      "dow": "Monday",
+      "theme": "transform",
+      "title": "Pray, Then Ask",
+      "verse": "Nehemiah 2:1–8",
+      "verseText": "Nehemiah prays before answering the king and makes a specific request.",
+      "focus": "Send one specific request for a conversation, introduction, or feedback.",
+      "reflection": "Nehemiah is afraid, prays briefly, and makes a concrete request. Let prayer steady a conversation you have been postponing. Give the other person an easy way to respond.",
+      "questions": [
+        "What did I learn from making the ask?"
+      ],
+      "prayer": "Lord, give me words that are clear, gracious, and courageous.",
+      "declaration": "I can pray and make a clear request."
+    },
+    {
+      "day": 8,
+      "date": "8 Dec",
+      "dow": "Tuesday",
+      "theme": "transform",
+      "title": "Give Away What You Know",
+      "verse": "2 Timothy 2:1–2",
+      "verseText": "Paul tells Timothy to entrust what he learned to people who can teach others.",
+      "focus": "Teach one small task and ask the learner to show you how they would do it.",
+      "reflection": "Teaching makes hidden assumptions visible. A colleague learning a process and a child learning a routine both benefit when you demonstrate a step and give them room to try it.",
+      "questions": [
+        "Where did I need to slow down and let someone try?"
+      ],
+      "prayer": "Father, give me the patience to teach and the humility to learn.",
+      "declaration": "I will share what I know with patience."
+    },
+    {
+      "day": 9,
+      "date": "9 Dec",
+      "dow": "Wednesday",
+      "theme": "transform",
+      "title": "Share the Load",
+      "verse": "Exodus 18:13–24",
+      "verseText": "Jethro helps Moses see that trying to judge every case alone will wear him out.",
+      "focus": "Ask for help with one task and agree what completion looks like.",
+      "reflection": "Jethro sees the cost of overload to Moses and to the people waiting. Look at the load across home, work, and business. Sharing responsibility starts with agreeing what good help looks like.",
+      "questions": [
+        "Which responsibility needs a better arrangement?"
+      ],
+      "prayer": "Lord, help me accept practical help with gratitude.",
+      "declaration": "I can receive help and share responsibility."
+    },
+    {
+      "day": 10,
+      "date": "10 Dec",
+      "dow": "Thursday",
+      "theme": "transform",
+      "title": "Remember Who Gives Strength",
+      "verse": "Deuteronomy 8:11–18",
+      "verseText": "Moses warns Israel to remember God when their resources and strength increase.",
+      "focus": "Thank one person whose support has made your work possible.",
+      "reflection": "Success can make the help behind it hard to see. Before measuring a business ambition, name the people, opportunities, and skills that have made it possible. Gratitude can inform how you share its benefits.",
+      "questions": [
+        "How could I use an existing resource for someone else's good?"
+      ],
+      "prayer": "God, keep me grateful and teach me to steward what You provide.",
+      "declaration": "I remember God as I steward what I have received."
+    },
+    {
+      "day": 11,
+      "date": "11 Dec",
+      "dow": "Friday",
+      "theme": "transform",
+      "title": "Count the Cost",
+      "verse": "Luke 14:25–33",
+      "verseText": "Jesus uses the picture of a builder estimating the cost of a tower when describing discipleship.",
+      "focus": "Write down an affordable limit of time and money for a January experiment.",
+      "reflection": "Take the builder's question into a career or business decision. Estimate the money, time, energy, and household impact involved. An honest estimate gives you a basis for a conversation and a smaller first step.",
+      "questions": [
+        "Which cost did I overlook before I wrote it down?"
+      ],
+      "prayer": "Jesus, help me see what my commitments will ask of me.",
+      "declaration": "I will count the cost of what I commit to."
+    },
+    {
+      "day": 12,
+      "date": "12 Dec",
+      "dow": "Saturday",
+      "theme": "transform",
+      "title": "Know the State of What You Tend",
+      "verse": "Proverbs 27:23–27",
+      "verseText": "The proverb calls for close attention to the condition of the flocks.",
+      "focus": "Record a baseline for one project or one routine at home.",
+      "reflection": "Care starts with knowing what is happening. Look at your customer notes, unfinished work, household routines, and rest. Choose one measure that will help you notice a change early.",
+      "questions": [
+        "What did looking closely reveal that guessing had missed?"
+      ],
+      "prayer": "Father, help me pay attention to what You have entrusted to me.",
+      "declaration": "I will pay close attention to what I tend."
+    },
+    {
+      "day": 13,
+      "date": "13 Dec",
+      "dow": "Sunday",
+      "theme": "transform",
+      "title": "Faithful in Small Things",
+      "verse": "Luke 16:10–12",
+      "verseText": "Jesus connects faithfulness in little things with faithfulness in greater ones.",
+      "focus": "Finish a task you can do in fifteen minutes and put the next step on the calendar.",
+      "reflection": "A short portfolio update, a promise kept to a customer, and a bedtime routine all ask for follow-through. Choose one small commitment you can reliably keep when the day gets busy.",
+      "questions": [
+        "What helped me keep my promise today?"
+      ],
+      "prayer": "Lord, make me dependable in small responsibilities.",
+      "declaration": "I can keep a small promise faithfully."
+    },
+    {
+      "day": 14,
+      "date": "14 Dec",
+      "dow": "Monday",
+      "theme": "transform",
+      "title": "Seek Wise Counsel",
+      "verse": "Proverbs 15:22",
+      "verseText": "Plans gain strength when people seek counsel.",
+      "focus": "Ask one mentor what assumption they would test before making your career move.",
+      "reflection": "Ask for advice that can change your decision. Tell a trusted person the options you see, your biggest uncertainty, and what you are willing to reconsider.",
+      "questions": [
+        "Which part of the feedback deserves a second look?"
+      ],
+      "prayer": "Father, give me discernment and a teachable spirit.",
+      "declaration": "I welcome wise counsel that helps me see clearly."
+    },
+    {
+      "day": 15,
+      "date": "15 Dec",
+      "dow": "Tuesday",
+      "theme": "transform",
+      "title": "Sow a Small Seed",
+      "verse": "Ecclesiastes 11:4–6",
+      "verseText": "The writer urges people to sow amid uncertainty because they cannot predict which seed will prosper.",
+      "focus": "Write a one-paragraph offer and share it with one person who has the problem.",
+      "reflection": "A business idea becomes easier to assess after someone has seen an offer. A small test protects time for home while giving you something to learn from.",
+      "questions": [
+        "What did the response teach me about the problem or the offer?"
+      ],
+      "prayer": "Lord, give me courage to begin and patience to learn.",
+      "declaration": "I can sow today and learn from what follows."
+    },
+    {
+      "day": 16,
+      "date": "16 Dec",
+      "dow": "Wednesday",
+      "theme": "transform",
+      "title": "Use an Honest Measure",
+      "verse": "Proverbs 11:1–3",
+      "verseText": "The Lord delights in honest scales, and integrity guides the upright.",
+      "focus": "Review one draft offer or commitment. Make its scope, price, or timing clear.",
+      "reflection": "Trust grows when a buyer understands the promise and what it costs. The same honesty matters when telling your family how much time a project will take.",
+      "questions": [
+        "Where would greater precision protect someone else's trust?"
+      ],
+      "prayer": "God, make my words and commitments trustworthy.",
+      "declaration": "I will handle promises and prices honestly."
+    },
+    {
+      "day": 17,
+      "date": "17 Dec",
+      "dow": "Thursday",
+      "theme": "transform",
+      "title": "Bring the Thought Into the Light",
+      "verse": "2 Corinthians 10:3–5",
+      "verseText": "Paul speaks of bringing thoughts into obedience to Christ.",
+      "focus": "Rewrite one thought that leads you toward avoidance and choose a small action to test it.",
+      "reflection": "A recurring thought can quietly govern what you attempt. Write the thought plainly. Then ask what it assumes, whether it is grounded, and how obedience to Christ would shape your next action.",
+      "questions": [
+        "What happened when I questioned the thought instead of obeying it automatically?"
+      ],
+      "prayer": "Jesus, teach me to bring my thoughts under Your care.",
+      "declaration": "I bring my thoughts into obedience to Christ."
+    },
+    {
+      "day": 18,
+      "date": "18 Dec",
+      "dow": "Friday",
+      "theme": "transform",
+      "title": "See the Person Clearly",
+      "verse": "Ephesians 6:10–18",
+      "verseText": "Paul reminds believers where their struggle lies and urges them to pray.",
+      "focus": "In one hard conversation, describe what happened before you describe what you felt.",
+      "reflection": "Stress can turn a colleague or a child into the target of a frustration they did not cause. Pray first. Then name the issue in terms the other person could recognise.",
+      "questions": [
+        "Did my words make room for the other person to respond?"
+      ],
+      "prayer": "Lord, help me face tension without treating people as enemies.",
+      "declaration": "I will pray and treat people with dignity under pressure."
+    },
+    {
+      "day": 19,
+      "date": "19 Dec",
+      "dow": "Saturday",
+      "theme": "transform",
+      "title": "Name the Mountain",
+      "verse": "Mark 11:22–25",
+      "verseText": "Jesus teaches about faith, prayer, and forgiveness together.",
+      "focus": "Write a specific prayer about one obstacle and take one practical step toward it.",
+      "reflection": "Put the obstacle into words when you pray. Include any resentment you are carrying. Then decide what is within your responsibility today and what needs to be entrusted to God.",
+      "questions": [
+        "What did prayer change about how I approached the obstacle?"
+      ],
+      "prayer": "Father, strengthen my faith and help me forgive.",
+      "declaration": "I can pray about what feels impossible and take the step I can see."
+    },
+    {
+      "day": 20,
+      "date": "20 Dec",
+      "dow": "Sunday",
+      "theme": "transform",
+      "title": "Keep Showing Up in Prayer",
+      "verse": "Luke 18:1–8",
+      "verseText": "Jesus tells a parable to encourage His followers to pray and persevere.",
+      "focus": "Choose a recurring prayer and attach it to an existing routine.",
+      "reflection": "A simple prayer repeated faithfully can become an anchor while decisions are unresolved. Connect it to something you already do, like making tea or putting your child to bed.",
+      "questions": [
+        "Which rhythm helped me return to prayer today?"
+      ],
+      "prayer": "Lord, sustain my hope and keep me faithful in prayer.",
+      "declaration": "I can return to prayer while I wait."
+    },
+    {
+      "day": 21,
+      "date": "21 Dec",
+      "dow": "Monday",
+      "theme": "transform",
+      "title": "Call and Listen",
+      "verse": "Jeremiah 33:1–3",
+      "verseText": "God invites Jeremiah to call on Him while Jeremiah is confined.",
+      "focus": "Pray for direction, then spend five quiet minutes writing what still needs discernment.",
+      "reflection": "Jeremiah receives God's invitation in a place where his options are limited. Bring your uncertainty about next year into prayer. Leave room for Scripture, wise counsel, and what your circumstances teach you.",
+      "questions": [
+        "Which question became clearer in the quiet?"
+      ],
+      "prayer": "God, teach me to seek You and listen with patience.",
+      "declaration": "I will call on God and make space to listen."
+    },
+    {
+      "day": 22,
+      "date": "22 Dec",
+      "dow": "Tuesday",
+      "theme": "transform",
+      "title": "Live as Someone Set Free",
+      "verse": "John 8:31–36",
+      "verseText": "Jesus connects abiding in His word with knowing the truth and receiving freedom.",
+      "focus": "Decline, defer, or renegotiate one commitment that crowds out something you value.",
+      "reflection": "Christ's freedom can change how you respond when approval feels scarce. Notice one commitment driven by the need to impress and consider whether you can speak honestly about your limits.",
+      "questions": [
+        "Where did I experience more freedom by speaking honestly?"
+      ],
+      "prayer": "Jesus, ground my choices in the freedom You give.",
+      "declaration": "Christ gives me freedom to choose honestly."
+    },
+    {
+      "day": 23,
+      "date": "23 Dec",
+      "dow": "Wednesday",
+      "theme": "transform",
+      "title": "Take the Next Faithful Step",
+      "verse": "Hebrews 11:29–31",
+      "verseText": "By faith the people marched around Jericho and the walls fell.",
+      "focus": "Repeat one small action that matters and record what you can observe.",
+      "reflection": "The people marched repeatedly before they saw a result. Choose a steady action that fits your life, such as practising a skill, calling a customer, or giving your child reliable attention.",
+      "questions": [
+        "What would steady effort look like over four weeks?"
+      ],
+      "prayer": "Father, help me keep going with faith and patience.",
+      "declaration": "I can keep taking the next faithful step."
+    },
+    {
+      "day": 24,
+      "date": "24 Dec",
+      "dow": "Thursday",
+      "theme": "transform",
+      "title": "Held in the Love of Christ",
+      "verse": "Romans 8:31–39",
+      "verseText": "Paul says that nothing in creation can separate us from God's love in Christ.",
+      "focus": "Set aside one work task and spend a few unhurried minutes with your child or household.",
+      "reflection": "Christmas Eve offers a moment to name what weighed on you this year. Bring it into the light of Christ's love and give yourself time to be present with your family.",
+      "questions": [
+        "Where did I become more present once I put work down?"
+      ],
+      "prayer": "Jesus, let the security of Your love make me present and generous.",
+      "declaration": "Nothing can separate me from the love of Christ."
+    },
+    {
+      "day": 25,
+      "date": "25 Dec",
+      "dow": "Friday",
+      "theme": "transform",
+      "title": "The Word Became Flesh",
+      "verse": "John 1:1–14",
+      "verseText": "The Word became flesh and dwelt among us, full of grace and truth.",
+      "focus": "Share a meal, story, or quiet moment with your family and put your phone away.",
+      "reflection": "At Christmas, God comes near in Jesus. Let that nearness shape a simple act of attention at home. Tell your child, in words they can understand, one thing you are thankful for about them.",
+      "questions": [
+        "Where did I notice grace in an ordinary moment?"
+      ],
+      "prayer": "Jesus, thank You for coming near. Let our home reflect Your grace.",
+      "declaration": "Jesus has come near, and I can extend grace at home."
+    },
+    {
+      "day": 26,
+      "date": "26 Dec",
+      "dow": "Saturday",
+      "theme": "transform",
+      "title": "Teach in the Ordinary",
+      "verse": "Deuteronomy 6:4–9",
+      "verseText": "God's words are to be taught in the ordinary rhythms of home and travel.",
+      "focus": "Try a short bedtime blessing, a story, or a conversation about gratitude.",
+      "reflection": "A child learns from the way the adults around them live. Choose one family practice small enough for a busy day and flexible enough for your child's age and needs.",
+      "questions": [
+        "What held my child's attention and invited them to participate?"
+      ],
+      "prayer": "Father, give me warmth and consistency as I teach and listen.",
+      "declaration": "I can teach with warmth in the ordinary moments."
+    },
+    {
+      "day": 27,
+      "date": "27 Dec",
+      "dow": "Sunday",
+      "theme": "transform",
+      "title": "Commit Your Work",
+      "verse": "Proverbs 16:1–9",
+      "verseText": "The proverbs call us to commit our work to the Lord and recognise His direction.",
+      "focus": "Book two January learning blocks and name a portfolio piece you can show by month-end.",
+      "reflection": "Before January, translate your career hope into a short experiment. Choose a target role, a skill to strengthen, and one person who can give feedback on evidence of your work.",
+      "questions": [
+        "What will help me tell whether this career direction fits?"
+      ],
+      "prayer": "Lord, guide my work and help me receive feedback well.",
+      "declaration": "I commit my work and my learning to the Lord."
+    },
+    {
+      "day": 28,
+      "date": "28 Dec",
+      "dow": "Monday",
+      "theme": "transform",
+      "title": "Steward the Business Experiment",
+      "verse": "Matthew 25:14–30",
+      "verseText": "Jesus tells of servants entrusted with resources and called to give an account.",
+      "focus": "Set a budget ceiling and book two January customer conversations.",
+      "reflection": "The parable calls for responsible action with what has been entrusted to us. Give your January business test a clear offer, modest spending limit, and review date so your household can plan around it.",
+      "questions": [
+        "What will count as enough evidence to continue, adjust, or pause?"
+      ],
+      "prayer": "Father, give me courage with accountability and teach me to use resources wisely.",
+      "declaration": "I can test an idea while stewarding what I have."
+    },
+    {
+      "day": 29,
+      "date": "29 Dec",
+      "dow": "Tuesday",
+      "theme": "transform",
+      "title": "Remember What Carried You",
+      "verse": "Psalm 103:1–5",
+      "verseText": "The psalmist calls his soul to bless the Lord and remember His benefits.",
+      "focus": "Write three lines under “thank God,” “grieve,” and “repair.”",
+      "reflection": "A year-end review deserves room for gratitude, grief, and repair. Identify a gift you received, a disappointment you are still carrying, and a relationship that needs attention.",
+      "questions": [
+        "What do I want to remember about God's care in 2026?"
+      ],
+      "prayer": "Lord, help me remember Your kindness and respond honestly to what was hard.",
+      "declaration": "I will remember God’s kindness and make room for repair."
+    },
+    {
+      "day": 30,
+      "date": "30 Dec",
+      "dow": "Wednesday",
+      "theme": "transform",
+      "title": "Number Your Days",
+      "verse": "Psalm 90:12–17",
+      "verseText": "Moses asks for wisdom to number our days and for God to establish our work.",
+      "focus": "Reserve one recurring block for each priority and choose a weekly review time.",
+      "reflection": "A January calendar reveals what your plans actually require. Put devotion, time with your child, and rest into the diary alongside career learning and business experiments. Give each commitment a realistic place.",
+      "questions": [
+        "Which commitment needs to shrink so the rhythm is sustainable?"
+      ],
+      "prayer": "God, give me wisdom for the time You have given me and establish my work.",
+      "declaration": "I can order my days with wisdom."
+    },
+    {
+      "day": 31,
+      "date": "31 Dec",
+      "dow": "Thursday",
+      "theme": "transform",
+      "title": "Carry the Work Forward",
+      "verse": "Philippians 1:3–6",
+      "verseText": "Paul is confident that God will bring His good work in the believers to completion.",
+      "focus": "Write a short January rule of life and share it with someone you trust.",
+      "reflection": "The work of transformation continues into 2027. Look back at a response, habit, or relationship that changed this month. Write down one faithful step for January and the name of someone you can ask to check in.",
+      "questions": [
+        "What do I want to carry into January, and what can wait until later in the year?"
+      ],
+      "prayer": "Father, thank You for the work You began in me. Give me faith and patience for the next step.",
+      "declaration": "God continues His good work in me as I enter the new year."
+    }
+  ]
+}

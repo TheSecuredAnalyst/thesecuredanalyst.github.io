@@ -105,8 +105,17 @@ def subject_tag(d):
     return "Special" if d["day"] == 0 else f"Day {d['day']}"
 
 
+def planner_link(day, month, edition):
+    if month == "November 2026":
+        return f"{PLANNER}november.html#day-{day['day']}"
+    if month == "December 2026":
+        return f"{PLANNER}#day-{day['day']}-{edition}"
+    return PLANNER
+
+
 # ── the two editions ──
 def morning(d, themes, month):
+    link = planner_link(d, month, "morning")
     chip = ""
     head = header(f"☀ Morning · {E(d['dow'])} {E(d['date'])} · {day_name(d)} · {E(themes[d['theme']])}",
                   d["title"], d["verse"], chip, "linear-gradient(135deg,#0d1526,#1e2d4a)")
@@ -122,19 +131,23 @@ def morning(d, themes, month):
                 "#1e2d4a", "#f59e0b", "20px 22px")
     body += p("Tonight at 8:30 you’ll get the study questions and the prayer. Until then — carry the declaration into the day.",
               "font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#64748b;")
-    body += button("Open today in the planner →", PLANNER)
+    body += button("Open the morning devotion →", link)
     subject = f"☀ {subject_tag(d)} · {d['title']} — {d['verse']}"
     pre = f"{d['verse']} · {d['focus']}"
     text = (f"{day_name(d)} · {d['dow']} {d['date']}\n{d['title']}\n\n{d['verse']}\n{d['verseText']}\n\n"
-            f"TODAY'S FOCUS\n{d['focus']}\n\n{d['reflection']}\n\nDECLARATION\n{d['declaration']}\n\n{PLANNER}\n")
+            f"TODAY'S FOCUS\n{d['focus']}\n\n{d['reflection']}\n\nDECLARATION\n{d['declaration']}\n\n{link}\n")
     return subject, shell(pre, head, body, month), text
 
 
 def evening(d, nxt, month):
+    link = planner_link(d, month, "evening")
     head = header(f"🌙 Evening · 9pm Prayer · {E(d['dow'])} {E(d['date'])} · {day_name(d)}",
                   d["title"], "Close the day the same way, whatever it delivered.", "", "linear-gradient(135deg,#1a0635,#0d1526)")
     qs = "".join(f'<li style="margin:0 0 10px;font-size:16px;line-height:1.55;color:#1f2937;">{E(q)}</li>' for q in d["questions"])
-    body = label("Study questions — answer one honestly", "#64748b")
+    body = ""
+    if month == "December 2026":
+        body += box(label("Review today’s action") + p(E(d["focus"])), "#fdf3e2", "#f59e0b")
+    body += label("Evening journal", "#64748b")
     body += f'<ol style="margin:0 0 22px;padding-left:22px;">{qs}</ol>'
     body += box(label("Prayer", "#fecdd3") + p(E(d["prayer"]), "margin:0;color:#ffffff;font-family:Arial,Helvetica,sans-serif;"),
                 "#9f1239", "#e11d48", "20px 22px")
@@ -147,12 +160,13 @@ def evening(d, nxt, month):
                     p(f"<b>{E(nxt['title'])}</b> — {E(nxt['verse'])}", "margin:0 0 6px;") +
                     p(E(nxt["focus"]), "margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#64748b;"),
                     "#ffffff", "#cbd5e1")
-    body += button("Tick today in the tracker →", PLANNER)
+    body += button("Open the evening devotion →", link)
     subject = f"🌙 Tonight’s prayer · {subject_tag(d)} · {d['title']}"
     pre = d["questions"][0]
-    text = (f"{day_name(d)} · {d['dow']} {d['date']} · 9pm\n{d['title']}\n\nSTUDY QUESTIONS\n" +
+    review = f"REVIEW TODAY’S ACTION\n{d['focus']}\n\n" if month == "December 2026" else ""
+    text = (f"{day_name(d)} · {d['dow']} {d['date']} · 9pm\n{d['title']}\n\n{review}EVENING JOURNAL\n" +
             "\n".join(f"{i}. {q}" for i, q in enumerate(d["questions"], 1)) +
-            f"\n\nPRAYER\n{d['prayer']}\n\n" + (f"TOMORROW\n{nxt['title']} — {nxt['verse']}\n\n" if nxt else "") + PLANNER + "\n")
+            f"\n\nPRAYER\n{d['prayer']}\n\n" + (f"TOMORROW\n{nxt['title']} — {nxt['verse']}\n\n" if nxt else "") + link + "\n")
     return subject, shell(pre, head, body, month), text
 
 

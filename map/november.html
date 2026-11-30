@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>November 2026 — Gbenga Ogungbemi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+:root {
+  --ink: #0d1526;
+  --ink-2: #162038;
+  --ink-3: #1e2d4a;
+  --paper: #fdfbf7;
+  --parchment: #f8f2e6;
+  --accent: #f97316;
+  --accent-d: #ea6310;
+  --gold: #f59e0b;
+  --gold-d: #d97706;
+  --gold-glow: rgba(245,158,11,0.2);
+  --steel: #1e3a8a;
+  --steel-l: #2563eb;
+  --muted: #94a3b8;
+  --line: #e5ddd0;
+  --green: #10b981;
+  --green-d: #059669;
+  --purple: #8b5cf6;
+  --purple-d: #7c3aed;
+  --bible: #dc2626;
+  --bible-d: #b91c1c;
+  --mind: #0d9488;
+  --mind-d: #0f766e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--ink); color:var(--ink); font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+/* ─── KEYFRAMES ─── */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes pulse-glow { 0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.5)} 60%{box-shadow:0 0 0 7px rgba(16,185,129,0)} }
+@keyframes bar-shine { 0%{background-position:200% center} 100%{background-position:-200% center} }
+
+/* ═══════════════════════════════════════
+   GLOBAL NAV
+═══════════════════════════════════════ */
+.global-nav {
+  position:fixed; top:0; left:0; right:0; z-index:999;
+  background:rgba(13,21,38,0.97); border-bottom:1px solid rgba(245,158,11,0.18);
+  display:flex; align-items:stretch; height:52px; backdrop-filter:blur(12px);
+}
+.global-nav .nav-brand {
+  display:flex; align-items:center; gap:10px; padding:0 18px;
+  border-right:1px solid rgba(255,255,255,0.07);
+  font-family:'Playfair Display',serif; font-size:0.95rem; color:#fff; font-weight:700;
+  white-space:nowrap; cursor:pointer; text-decoration:none;
+}
+.global-nav .nav-brand .cross { color:var(--gold); margin-right:2px; filter:drop-shadow(0 0 8px rgba(245,158,11,0.7)); }
+.global-nav .nav-tabs { display:flex; flex:1; overflow-x:auto; }
+.global-nav .nav-tab {
+  display:flex; align-items:center; gap:7px; padding:0 16px; border:none; background:transparent;
+  font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase;
+  letter-spacing:0.1em; color:#475569; cursor:pointer;
+  border-right:1px solid rgba(255,255,255,0.05);
+  white-space:nowrap; transition:all 0.2s; border-bottom:2px solid transparent;
+}
+.global-nav .nav-tab:hover { color:#94a3b8; background:rgba(255,255,255,0.04); }
+.global-nav .nav-tab.active { color:#fff; border-bottom-color:var(--gold); background:rgba(245,158,11,0.07); }
+.global-nav .nav-tab .tab-icon { font-size:0.85rem; }
+.global-nav .nav-progress {
+  display:flex; align-items:center; padding:0 14px; gap:8px;
+  margin-left:auto; border-left:1px solid rgba(255,255,255,0.07);
+}
+.global-nav .nav-progress .prog-mini { width:60px; height:3px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+.global-nav .nav-progress .prog-mini-bar { height:3px; background:linear-gradient(to right,var(--accent),var(--gold)); transition:width 0.4s; border-radius:2px; }
+.global-nav .nav-progress .prog-pct { font-family:'DM Mono',monospace; font-size:0.6rem; color:var(--gold); }
+
+/* PAGE SECTIONS */
+.site-section { display:none; padding-top:96px; min-height:100vh; }
+.site-section.active { display:block; }
+
+/* ═══════════════════════════════════════
+   HOME
+═══════════════════════════════════════ */
+.home-section {
+  background:linear-gradient(160deg,#0d1526 0%,#1a0d35 40%,#071f18 68%,#0d1526 100%);
+  min-height:100vh; display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  text-align:center; padding:60px 24px 80px; position:relative; overflow:hidden;
+}
+.home-section::before {
+  content:''; position:absolute; top:12%; left:50%; transform:translateX(-50%);
+  width:700px; height:700px;
+  background:radial-gradient(ellipse,rgba(245,158,11,0.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+.home-section::after {
+  content:''; position:absolute; bottom:8%; right:8%;
+  width:320px; height:320px;
+  background:radial-gradient(ellipse,rgba(139,92,246,0.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+.home-section .cross-hero {
+  font-size:2.8rem; color:var(--gold); margin-bottom:20px;
+  filter:drop-shadow(0 0 24px rgba(245,158,11,0.55));
+  animation:float 4s ease-in-out infinite; display:block;
+}
+.home-section h1 { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,7vw,4.5rem); font-weight:900; color:#fff; line-height:1.05; letter-spacing:-1px; margin-bottom:10px; }
+.home-section h1 span { background:linear-gradient(135deg,var(--gold) 0%,var(--accent) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.home-section .sub { font-family:'DM Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.16em; color:#475569; margin-bottom:6px; }
+.home-section .tagline { font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:#94a3b8; margin-bottom:24px; line-height:1.6; }
+.home-esther { font-family:'Playfair Display',serif; font-style:italic; font-size:0.95rem; color:var(--gold); border:1px solid rgba(245,158,11,0.22); background:rgba(245,158,11,0.05); padding:14px 22px; margin-bottom:36px; max-width:420px; line-height:1.6; }
+.home-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); max-width:760px; width:100%; margin-bottom:32px; }
+.home-card { background:rgba(13,21,38,0.9); padding:24px 20px; cursor:pointer; transition:all 0.25s; text-align:left; border:none; position:relative; overflow:hidden; }
+.home-card::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(to right,transparent,var(--gold),transparent); opacity:0; transition:opacity 0.3s; }
+.home-card:hover { background:rgba(22,32,56,0.98); transform:translateY(-3px); box-shadow:0 10px 32px rgba(0,0,0,0.5); }
+.home-card:hover::after { opacity:1; }
+.home-card .hc-icon { font-size:1.6rem; margin-bottom:12px; display:block; }
+.home-card .hc-num { font-family:'DM Mono',monospace; font-size:0.58rem; text-transform:uppercase; letter-spacing:0.12em; color:#2d3f5a; margin-bottom:6px; }
+.home-card h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:#fff; margin-bottom:6px; }
+.home-card p { font-size:0.75rem; color:#64748b; line-height:1.5; }
+.home-card .hc-arrow { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--gold); margin-top:14px; display:block; }
+.home-progress { max-width:760px; width:100%; }
+.today-card { max-width:760px; width:100%; margin:0 0 26px; text-align:left; padding:22px 24px; border:1px solid rgba(245,158,11,0.35); background:linear-gradient(135deg,rgba(245,158,11,0.10),rgba(13,21,38,0.9) 60%); position:relative; overflow:hidden; }
+.today-card.special { border-color:rgba(249,115,22,0.6); background:linear-gradient(135deg,rgba(249,115,22,0.18),rgba(26,6,53,0.9) 65%); }
+.today-top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+.today-label { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--gold); }
+.today-count { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:#fff; background:var(--accent); padding:3px 9px; border-radius:20px; }
+.today-card h2 { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,3.6vw,1.8rem); color:#fff; line-height:1.2; margin-bottom:8px; }
+.today-verse { font-family:'Playfair Display',serif; font-style:italic; color:#cbd5e1; font-size:0.95rem; line-height:1.55; margin-bottom:10px; }
+.today-focus { font-size:0.82rem; color:#94a3b8; line-height:1.55; border-left:2px solid var(--gold); padding-left:10px; margin-bottom:14px; }
+.today-btn { background:linear-gradient(135deg,var(--gold),var(--accent)); color:#1a0d05; border:none; padding:10px 18px; font-family:'DM Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; cursor:pointer; font-weight:500; }
+.focus-strip { background:rgba(245,158,11,0.10); border-left:3px solid var(--gold); padding:12px 16px; margin-bottom:24px; font-size:0.88rem; color:var(--ink); line-height:1.55; }
+.focus-strip b { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold-d); display:block; margin-bottom:4px; }
+.home-progress-row { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.home-progress-row .hp-label { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; color:#475569; width:90px; flex-shrink:0; text-align:right; }
+.home-progress-row .hp-bar { flex:1; background:rgba(255,255,255,0.07); height:6px; border-radius:3px; overflow:hidden; }
+.home-progress-row .hp-fill { height:6px; background:linear-gradient(to right,var(--accent),var(--gold),var(--green)); background-size:200% auto; transition:width 0.6s cubic-bezier(0.4,0,0.2,1); border-radius:3px; }
+.home-progress-row .hp-pct { font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--gold); width:36px; }
+
+/* ═══════════════════════════════════════
+   MAP SECTION
+═══════════════════════════════════════ */
+#section-map { background:var(--paper); }
+#section-map .page { max-width:940px; margin:0 auto; padding:40px 24px 80px; }
+.header { border-top:4px solid var(--gold); border-bottom:1px solid var(--line); padding:28px 0 20px; margin-bottom:36px; display:flex; justify-content:space-between; align-items:flex-end; }
+.header-left h1 { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,6vw,4rem); font-weight:900; line-height:1; letter-spacing:-1px; }
+.header-left .subtitle { font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--muted); margin-top:6px; letter-spacing:0.12em; text-transform:uppercase; }
+.mandate { font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; color:var(--accent); max-width:240px; line-height:1.4; text-align:right; }
+.esther-banner { background:linear-gradient(135deg,#991b1b,#dc2626); color:#fff; padding:16px 22px; margin-bottom:36px; display:flex; align-items:center; gap:16px; }
+.esther-banner .cross { font-size:1.8rem; flex-shrink:0; }
+.esther-banner p { font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; line-height:1.5; }
+.esther-banner span { font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.12em; opacity:0.7; display:block; margin-bottom:4px; }
+.alert { border-left:3px solid var(--accent); background:linear-gradient(to right,rgba(249,115,22,0.07),rgba(249,115,22,0.01)); padding:14px 18px; margin-bottom:36px; font-size:0.85rem; line-height:1.6; }
+.alert strong { font-family:'DM Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); display:block; margin-bottom:6px; }
+.section-label { font-family:'DM Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.18em; color:var(--muted); margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+.week-one { background:linear-gradient(135deg,var(--ink),var(--ink-3)); color:#fff; padding:20px 24px; margin-bottom:40px; display:flex; align-items:center; gap:20px; border-left:4px solid var(--gold); }
+.week-one .num { font-family:'Playfair Display',serif; font-size:3.5rem; font-weight:900; color:var(--gold); line-height:1; flex-shrink:0; filter:drop-shadow(0 0 14px rgba(245,158,11,0.4)); }
+.week-one .action-text h3 { font-size:1rem; font-weight:500; margin-bottom:4px; }
+.week-one .action-text p { font-size:0.82rem; color:#94a3b8; line-height:1.5; }
+.table-scroll { width:100%; overflow-x:auto; margin-bottom:40px; -webkit-overflow-scrolling:touch; }
+.table-scroll::after { content:'← scroll →'; display:block; font-family:'DM Mono',monospace; font-size:0.6rem; color:var(--muted); text-align:center; padding:6px 0; letter-spacing:0.1em; }
+.daily-table { width:100%; min-width:700px; border-collapse:collapse; font-size:0.75rem; }
+.daily-table th { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; padding:9px 10px; background:var(--ink); color:#fff; text-align:left; white-space:nowrap; }
+.daily-table th.col-time { width:100px; }
+.daily-table th.weekend { background:var(--ink-3); }
+.daily-table th.fri-head { background:#3b1a5a; }
+.daily-table td { padding:7px 8px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); vertical-align:top; line-height:1.4; min-width:110px; }
+.daily-table td:last-child { border-right:none; }
+.daily-table tr:last-child td { border-bottom:none; }
+.daily-table .time-cell { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--muted); background:#f0ece3; white-space:nowrap; min-width:90px; }
+.tag { display:inline-block; padding:2px 6px; border-radius:2px; font-size:0.67rem; font-family:'DM Mono',monospace; margin-bottom:2px; }
+.tag.bible { background:#fef2f2; color:#b91c1c; border-left:2px solid #ef4444; }
+.tag.prayer { background:#fffbeb; color:#92400e; border-left:2px solid var(--gold); }
+.tag.mind { background:#ecfdf5; color:#065f46; border-left:2px solid var(--green); }
+.tag.work { background:#f8fafc; color:#475569; border-left:2px solid #94a3b8; font-style:italic; }
+.tag.secai { background:#eff6ff; color:#1e40af; border-left:2px solid #3b82f6; }
+.tag.thm { background:#fffbeb; color:#92400e; border-left:2px solid #d97706; }
+.tag.coursera { background:#faf5ff; color:#6d28d9; border-left:2px solid var(--purple); }
+.tag.reading { background:#ecfdf5; color:#065f46; border-left:2px solid var(--green); }
+.tag.goal { background:#fff7ed; color:#c2410c; border-left:2px solid var(--accent); }
+.tag.movie { background:var(--ink); color:#fff; border-left:2px solid var(--gold); }
+.tag.rest { background:transparent; color:var(--muted); font-style:italic; }
+.learn-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); margin-bottom:40px; border:1px solid var(--line); }
+.learn-card { background:var(--paper); padding:20px; border-top:3px solid transparent; }
+.learn-card:nth-child(1) { border-top-color:#2563eb; }
+.learn-card:nth-child(2) { border-top-color:#d97706; }
+.learn-card:nth-child(3) { border-top-color:#7c3aed; }
+.badge { font-family:'DM Mono',monospace; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.12em; padding:3px 7px; margin-bottom:12px; display:inline-block; border-radius:2px; }
+.badge.secai-b { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; }
+.badge.thm-b { background:linear-gradient(135deg,#78350f,#d97706); color:#fff; }
+.badge.coursera-b { background:linear-gradient(135deg,#5b21b6,#8b5cf6); color:#fff; }
+.learn-card h3 { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:8px; }
+.learn-card p { font-size:0.78rem; color:var(--muted); line-height:1.55; margin-bottom:10px; }
+.learn-card .target { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--ink); border-top:1px solid var(--line); padding-top:10px; line-height:1.7; }
+.spiritual { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:40px; }
+.spirit-card { background:#fdf8f0; padding:20px; border-top:3px solid var(--gold); }
+.spirit-card .s-label { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--bible); margin-bottom:8px; }
+.spirit-card h4 { font-family:'Playfair Display',serif; font-size:1.05rem; margin-bottom:8px; }
+.spirit-card p { font-size:0.78rem; color:var(--muted); line-height:1.6; }
+.anchors { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:40px; }
+.anchor { background:var(--paper); padding:16px 18px; display:flex; align-items:flex-start; gap:12px; }
+.anchor-icon { font-size:1.3rem; flex-shrink:0; margin-top:2px; }
+.anchor h4 { font-size:0.88rem; font-weight:500; margin-bottom:3px; }
+.anchor p { font-size:0.72rem; color:var(--muted); line-height:1.5; }
+.month-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:20px; }
+.month-head { font-family:'DM Mono',monospace; font-size:0.62rem; text-align:center; padding:8px 4px; background:var(--ink); color:#fff; text-transform:uppercase; letter-spacing:0.08em; }
+.cal-cell { background:#fff; padding:6px 7px; min-height:72px; font-size:0.68rem; position:relative; }
+.cal-cell.empty { background:#f3f0ea; }
+.cal-cell.wknd { background:#fdf9f5; }
+.cal-cell.fri { background:#f8f4ff; }
+.cal-num { font-family:'DM Mono',monospace; font-size:0.75rem; font-weight:500; margin-bottom:3px; display:block; }
+.dot-row { display:flex; flex-wrap:wrap; gap:2px; margin-bottom:3px; }
+.cd { display:inline-block; width:6px; height:6px; border-radius:50%; }
+.cd.b { background:var(--bible); } .cd.p { background:var(--gold); } .cd.r { background:var(--green); }
+.cd.g { background:var(--accent); } .cd.m { background:var(--purple); } .cd.s { background:var(--steel-l); }
+.cal-note { font-size:0.58rem; color:var(--accent); font-weight:600; }
+.cal-note.grn { color:var(--green-d); } .cal-note.pur { color:var(--purple-d); } .cal-note.blk { color:var(--bible); }
+.legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom:40px; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:0.7rem; color:var(--muted); }
+.ld { width:8px; height:8px; border-radius:1px; flex-shrink:0; }
+.confession { border-top:4px solid var(--gold); padding-top:24px; margin-bottom:40px; }
+.confession h2 { font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:20px; }
+.conf-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.conf-item { border-left:3px solid var(--accent); padding-left:14px; }
+.conf-item .label { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-bottom:6px; }
+.conf-item p { font-size:0.8rem; line-height:1.65; color:var(--ink); }
+.footer { margin-top:40px; border-top:1px solid var(--line); padding-top:14px; display:flex; justify-content:space-between; font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; }
+
+/* ═══════════════════════════════════════
+   CHECKLIST
+═══════════════════════════════════════ */
+#section-checklist { background:var(--paper); }
+#section-checklist .page { max-width:700px; margin:0 auto; padding:32px 20px 80px; }
+.cl-header { border-top:4px solid var(--gold); padding:20px 0 16px; margin-bottom:8px; }
+.cl-header h1 { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; line-height:1; }
+.cl-header .sub { font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--muted); margin-top:5px; letter-spacing:0.12em; text-transform:uppercase; }
+.cl-header .esther { font-family:'Playfair Display',serif; font-style:italic; font-size:0.85rem; color:var(--bible); margin-top:6px; }
+.progress-wrap { background:#e5dfd5; margin:20px 0; position:relative; height:10px; border-radius:5px; overflow:hidden; }
+.progress-bar { height:10px; background:linear-gradient(to right,var(--accent),var(--gold),var(--green)); background-size:200% auto; transition:width 0.5s cubic-bezier(0.4,0,0.2,1); width:0%; border-radius:5px; }
+.progress-label { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--muted); margin-bottom:6px; display:flex; justify-content:space-between; }
+.progress-pct { font-weight:500; color:var(--green-d); }
+.tabs { display:flex; gap:0; margin-bottom:24px; border:1px solid var(--line); margin-top:20px; overflow:hidden; }
+.tab { flex:1; padding:10px 6px; font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.08em; text-align:center; cursor:pointer; background:var(--paper); border-right:1px solid var(--line); color:var(--muted); transition:all 0.2s; }
+.tab:last-child { border-right:none; }
+.tab.active { background:linear-gradient(135deg,var(--ink),var(--ink-2)); color:#fff; border-bottom:2px solid var(--gold); }
+.tab:hover:not(.active) { background:#f0ece3; color:var(--ink); }
+.section { margin-bottom:28px; }
+.cl-section { margin-bottom:28px; }
+.section-head { font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:#fff; padding:8px 12px; margin-bottom:0; display:flex; justify-content:space-between; align-items:center; }
+.section-head.bible-h { background:linear-gradient(to right,#b91c1c,#dc2626); }
+.section-head.work-h { background:linear-gradient(to right,#1e3a8a,#2563eb); }
+.section-head.learn-h { background:linear-gradient(to right,#065f46,#059669); }
+.section-head.family-h { background:linear-gradient(to right,#047857,#10b981); }
+.section-head.spirit-h { background:linear-gradient(to right,#78350f,#d97706); }
+.section-head.goal-h { background:linear-gradient(to right,#c2410c,#f97316); }
+.check-item { display:flex; align-items:flex-start; gap:12px; padding:11px 12px; border-bottom:1px solid var(--line); background:#fff; cursor:pointer; transition:all 0.15s; user-select:none; }
+.check-item:last-child { border-bottom:none; }
+.check-item:hover { background:#fdf9f4; transform:translateX(2px); }
+.check-item.done { background:linear-gradient(to right,rgba(16,185,129,0.07),rgba(16,185,129,0.02)); }
+.check-item.done .item-text { text-decoration:line-through; color:var(--muted); }
+.check-item.done .item-sub { text-decoration:line-through; color:var(--muted); }
+.checkbox { width:20px; height:20px; border:2px solid var(--line); border-radius:4px; flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.check-item:hover .checkbox { border-color:var(--green); }
+.check-item.done .checkbox { background:var(--green); border-color:var(--green); box-shadow:0 0 12px rgba(16,185,129,0.4); animation:pulse-glow 0.6s ease-out; }
+.checkbox::after { content:''; display:none; width:5px; height:9px; border:2px solid #fff; border-top:none; border-left:none; transform:rotate(45deg) translateY(-1px); }
+.check-item.done .checkbox::after { display:block; }
+.item-body { flex:1; }
+.item-text { font-size:0.85rem; font-weight:400; line-height:1.4; }
+.item-sub { font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--muted); margin-top:3px; }
+.item-tag { display:inline-block; font-family:'DM Mono',monospace; font-size:0.58rem; padding:1px 5px; border-radius:2px; margin-left:6px; vertical-align:middle; }
+.tag-fire { background:#fff7ed; color:#c2410c; border:1px solid rgba(249,115,22,0.25); }
+.tag-daily { background:#fffbeb; color:#92400e; border:1px solid rgba(245,158,11,0.25); }
+.tag-once { background:#eff6ff; color:#1e40af; border:1px solid rgba(59,130,246,0.25); }
+.cl-actions { display:flex; gap:10px; margin-top:20px; margin-bottom:30px; }
+.btn { font-family:'DM Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; padding:10px 18px; border:none; cursor:pointer; transition:all 0.2s; border-radius:2px; }
+.btn-save { background:linear-gradient(135deg,var(--ink),var(--ink-3)); color:#fff; border:1px solid rgba(245,158,11,0.2); }
+.btn-save:hover { background:linear-gradient(135deg,var(--ink-3),var(--steel)); box-shadow:0 4px 16px rgba(0,0,0,0.35); }
+.btn-reset { background:transparent; color:var(--muted); border:1px solid var(--line); }
+.btn-reset:hover { background:#f0ece3; color:var(--ink); }
+.score-card { border:1px solid var(--line); padding:20px; margin-bottom:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); overflow:hidden; }
+.score-item { background:#fff; padding:14px 12px; text-align:center; }
+.score-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; display:block; }
+.score-num.green { color:var(--green); text-shadow:0 0 20px rgba(16,185,129,0.25); }
+.score-num.gold { color:var(--gold); text-shadow:0 0 20px rgba(245,158,11,0.25); }
+.score-num.red { color:var(--accent); text-shadow:0 0 20px rgba(249,115,22,0.25); }
+.score-label { font-family:'DM Mono',monospace; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-top:4px; display:block; }
+.week-panel { display:none; }
+.week-panel.active { display:block; }
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:linear-gradient(135deg,var(--ink),var(--ink-2)); color:#fff; font-family:'DM Mono',monospace; font-size:0.7rem; padding:10px 20px; letter-spacing:0.1em; text-transform:uppercase; transition:transform 0.3s ease; pointer-events:none; z-index:9999; border:1px solid rgba(245,158,11,0.2); box-shadow:0 8px 30px rgba(0,0,0,0.4); }
+.toast.show { transform:translateX(-50%) translateY(0); }
+
+/* ═══════════════════════════════════════
+   DEVOTIONAL
+═══════════════════════════════════════ */
+#section-devotional { background:var(--ink); }
+.dev-cover { background:linear-gradient(160deg,#0d1526 0%,#1a0635 45%,#071a14 75%,#0d1526 100%); min-height:calc(100vh - 52px); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:40px 24px; position:relative; overflow:hidden; }
+.dev-cover::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 38%,rgba(245,158,11,0.08) 0%,transparent 58%); }
+.dev-cover-content { position:relative; z-index:1; max-width:560px; }
+.cross-large { font-size:3rem; margin-bottom:24px; color:var(--gold); filter:drop-shadow(0 0 22px rgba(245,158,11,0.6)); animation:float 4s ease-in-out infinite; display:block; }
+.dev-cover h2, .dev-cover h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,6vw,3.2rem); font-weight:900; color:#fff; line-height:1.1; margin-bottom:12px; }
+.dev-cover h2 span, .dev-cover h1 span { background:linear-gradient(135deg,var(--gold),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.dev-tagline, .dev-cover .tagline { font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; color:#94a3b8; margin-bottom:8px; line-height:1.6; }
+.dev-sub, .dev-cover .sub { font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.18em; color:#475569; margin-top:20px; }
+.dev-esther, .dev-cover .esther { font-family:'Playfair Display',serif; font-style:italic; font-size:0.9rem; color:var(--gold); margin-top:16px; border-top:1px solid rgba(255,255,255,0.1); padding-top:16px; }
+.dev-themes, .dev-cover .themes { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:24px; }
+.dev-themes .theme-tag, .dev-cover .themes .theme-tag { font-family:'DM Mono',monospace; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; padding:5px 12px; border:1px solid rgba(255,255,255,0.12); color:#64748b; transition:all 0.2s; }
+.dev-themes .theme-tag:hover, .dev-cover .themes .theme-tag:hover { border-color:var(--gold); color:var(--gold); }
+.start-btn { background:linear-gradient(135deg,var(--accent),var(--accent-d)); color:#fff; border:none; font-family:'DM Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.15em; padding:14px 32px; cursor:pointer; margin-top:28px; transition:all 0.25s; box-shadow:0 4px 22px rgba(249,115,22,0.35); }
+.start-btn:hover { box-shadow:0 7px 30px rgba(249,115,22,0.5); transform:translateY(-2px); }
+.view-list-btn { background:transparent; color:#64748b; border:1px solid rgba(255,255,255,0.1); font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.1em; padding:10px 20px; cursor:pointer; margin-top:10px; transition:all 0.2s; display:inline-block; }
+.view-list-btn:hover { color:#fff; border-color:rgba(255,255,255,0.3); }
+.dev-list-view { display:none; background:var(--ink); min-height:calc(100vh - 52px); }
+.dev-list-view.visible { display:block; }
+.dev-nav-bar { background:rgba(13,21,38,0.98); padding:12px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.07); }
+.dev-nav-bar .logo { font-family:'Playfair Display',serif; font-size:1rem; color:#fff; font-weight:700; }
+.dev-nav-bar .nav-day { font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); }
+.week-selector { background:rgba(13,21,38,0.98); padding:14px 16px; display:flex; gap:6px; overflow-x:auto; border-bottom:1px solid rgba(255,255,255,0.07); }
+.week-btn { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.08em; padding:7px 14px; border:1px solid rgba(255,255,255,0.1); background:transparent; color:#64748b; cursor:pointer; white-space:nowrap; transition:all 0.2s; }
+.week-btn:hover { border-color:rgba(245,158,11,0.3); color:#94a3b8; }
+.week-btn.active { background:linear-gradient(135deg,var(--accent),var(--gold-d)); border-color:transparent; color:#fff; box-shadow:0 2px 14px rgba(249,115,22,0.35); }
+.dev-progress-strip { background:rgba(13,21,38,0.95); padding:10px 20px; display:flex; align-items:center; gap:14px; border-bottom:1px solid rgba(255,255,255,0.06); }
+.dev-progress-strip .prog-bar-wrap { flex:1; background:rgba(255,255,255,0.08); height:4px; border-radius:2px; overflow:hidden; }
+.dev-progress-strip .prog-bar { height:4px; background:linear-gradient(to right,var(--accent),var(--gold)); transition:width 0.4s; border-radius:2px; }
+.dev-progress-strip .prog-label { font-family:'DM Mono',monospace; font-size:0.6rem; color:#475569; white-space:nowrap; }
+.day-list { background:#0f1e30; }
+.day-btn { width:100%; padding:12px 20px; display:flex; align-items:center; gap:12px; border:none; background:transparent; color:#64748b; cursor:pointer; border-bottom:1px solid rgba(255,255,255,0.05); text-align:left; transition:all 0.15s; }
+.day-btn:hover { background:rgba(255,255,255,0.03); }
+.day-btn.active { background:rgba(245,158,11,0.07); color:#fff; border-left:3px solid var(--gold); }
+.day-btn.done { color:var(--gold-d); }
+.day-btn .day-num { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:#1e2d4a; width:36px; flex-shrink:0; }
+.day-btn.active .day-num { color:var(--gold); filter:drop-shadow(0 0 8px rgba(245,158,11,0.5)); }
+.day-btn.done .day-num { color:var(--gold-d); }
+.day-btn .day-info { flex:1; }
+.day-btn .day-title { font-size:0.82rem; font-weight:500; line-height:1.3; }
+.day-btn .day-theme-tag { font-family:'DM Mono',monospace; font-size:0.55rem; text-transform:uppercase; letter-spacing:0.08em; color:#334155; margin-top:2px; }
+.day-btn.done .day-theme-tag { color:#b45309; }
+.day-btn .day-check { width:18px; height:18px; border:1px solid #1e2d4a; border-radius:3px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:0.7rem; }
+.day-btn.done .day-check { background:linear-gradient(135deg,var(--gold-d),var(--gold)); border-color:transparent; color:#000; box-shadow:0 0 10px rgba(245,158,11,0.35); }
+.dev-content-area { background:var(--paper); display:none; }
+.dev-content-area.visible { display:block; }
+.dev-inner-nav { background:var(--ink); padding:12px 20px; display:flex; align-items:center; justify-content:space-between; }
+.dev-inner-nav button { background:transparent; border:none; color:#475569; font-family:'DM Mono',monospace; font-size:0.65rem; cursor:pointer; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.2s; }
+.dev-inner-nav button:hover { color:#94a3b8; }
+.dev-inner-nav .nav-day { font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); }
+.day-header { color:#fff; padding:28px 24px 24px; }
+.day-header .day-label { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--gold); margin-bottom:8px; filter:drop-shadow(0 0 6px rgba(245,158,11,0.45)); }
+.day-header h2 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; line-height:1.2; margin-bottom:8px; }
+.day-header .focus-tag { font-family:'DM Mono',monospace; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.4); padding:3px 8px; border:1px solid rgba(255,255,255,0.15); display:inline-block; }
+.day-header.theme-mind { background:linear-gradient(135deg,#1e1b4b,#312e81); }
+.day-header.theme-womb { background:linear-gradient(135deg,#4c0519,#881337); }
+.day-header.theme-lead { background:linear-gradient(135deg,#0c1a40,#1e3a8a); }
+.day-header.theme-encounter { background:linear-gradient(135deg,#022c22,#065f46); }
+.day-header.theme-transform { background:linear-gradient(135deg,#3b0764,#6d28d9); }
+.day-header.theme-faith { background:linear-gradient(135deg,#450a0a,#991b1b); }
+.dev-body { padding:24px 20px; max-width:680px; margin:0 auto; }
+.scripture-block { background:var(--parchment); border-left:4px solid var(--gold); padding:18px 20px; margin-bottom:24px; box-shadow:0 2px 14px rgba(245,158,11,0.1); }
+.scripture-block .ref { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold-d); margin-bottom:8px; display:block; }
+.scripture-block blockquote { font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; line-height:1.7; color:var(--ink); }
+.dev-section { margin-bottom:24px; }
+.dev-section h3 { font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+.dev-section p { font-size:0.9rem; line-height:1.8; color:#1e293b; margin-bottom:12px; }
+.study-questions { background:#fff; border:1px solid var(--line); border-top:3px solid var(--mind); padding:18px 20px; margin-bottom:24px; }
+.study-questions h3 { font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--muted); margin-bottom:14px; }
+.study-questions ol { padding-left:18px; }
+.study-questions li { font-size:0.85rem; line-height:1.6; color:#1e293b; margin-bottom:10px; }
+.declaration-block { background:linear-gradient(135deg,#0c1a40,#1e3a8a); color:#fff; padding:18px 20px; margin-bottom:24px; border-left:3px solid var(--gold); }
+.declaration-block h3 { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--gold); margin-bottom:10px; }
+.declaration-block p { font-family:'Playfair Display',serif; font-style:italic; font-size:0.95rem; line-height:1.7; }
+.prayer-block { background:linear-gradient(135deg,#881337,#be123c); color:#fff; padding:20px; margin-bottom:28px; }
+.prayer-block h3 { font-family:'DM Mono',monospace; font-size:0.62rem; text-transform:uppercase; letter-spacing:0.15em; color:rgba(255,200,200,0.8); margin-bottom:10px; }
+.prayer-block p { font-size:0.88rem; line-height:1.8; }
+.action-strip { display:flex; gap:10px; padding:0 0 32px; }
+.btn-done { background:linear-gradient(135deg,var(--green-d),var(--green)); color:#fff; border:none; font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; padding:12px 20px; cursor:pointer; flex:1; transition:all 0.25s; box-shadow:0 4px 18px rgba(16,185,129,0.3); }
+.btn-done:hover { box-shadow:0 7px 26px rgba(16,185,129,0.45); transform:translateY(-2px); }
+.btn-next { background:linear-gradient(135deg,var(--ink),var(--ink-2)); color:#fff; border:none; border:1px solid rgba(255,255,255,0.08); font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; padding:12px 20px; cursor:pointer; transition:all 0.2s; }
+.btn-next:hover { background:var(--ink-3); }
+.btn-back { background:transparent; color:var(--muted); border:1px solid var(--line); font-family:'DM Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; padding:12px 16px; cursor:pointer; transition:all 0.2s; }
+.btn-back:hover { background:var(--parchment); color:var(--ink); }
+
+/* ═══════════════════════════════════════
+   WIDE LAYOUT
+   The sections were a ~900px strip with 0.6–0.8rem text, leaving most of a
+   desktop screen empty and the weekly table scrolling sideways. Widths here
+   are max-widths only, so phones are unaffected.
+═══════════════════════════════════════ */
+html { font-size:106.25%; }
+
+#section-map .page { max-width:1320px; padding:40px 32px 80px; }
+#section-checklist .page { max-width:1240px; padding:32px 32px 80px; }
+.home-cards, .home-progress, .today-card { max-width:1100px; }
+.home-esther { max-width:620px; }
+.mandate { max-width:340px; }
+.dev-cover-content { max-width:720px; }
+.dev-body { max-width:900px; padding:32px 28px; }
+
+/* Weekly table: fits without scrolling at desktop width, larger cells. */
+.daily-table { font-size:0.85rem; }
+.daily-table th { font-size:0.7rem; }
+.daily-table .time-cell { font-size:0.72rem; }
+.tag { font-size:0.76rem; }
+
+/* Month calendar: room for the notes in each day. */
+.cal-cell { min-height:100px; padding:8px 9px; font-size:0.78rem; }
+.cal-num { font-size:0.85rem; }
+.cal-note { font-size:0.68rem; }
+.cd { width:7px; height:7px; }
+.month-head { font-size:0.7rem; }
+.legend-item { font-size:0.8rem; }
+
+/* Body copy that was set at 0.7–0.85rem. */
+.alert { font-size:0.95rem; }
+.week-one .action-text h3 { font-size:1.1rem; }
+.week-one .action-text p { font-size:0.92rem; }
+.learn-card p, .spirit-card p { font-size:0.9rem; }
+.learn-card .target { font-size:0.78rem; }
+.anchor h4 { font-size:0.95rem; }
+.anchor p { font-size:0.82rem; }
+.conf-item p { font-size:0.92rem; }
+.section-label { font-size:0.72rem; }
+.dev-section p { font-size:1rem; }
+.study-questions li { font-size:0.95rem; }
+.scripture-block blockquote { font-size:1.15rem; }
+.day-btn .day-title { font-size:0.9rem; }
+
+/* Tracker: on a wide screen the week's sections sit in two columns instead
+   of one long single-file list. */
+@media(min-width:1000px){
+  .week-panel.active { display:grid; grid-template-columns:1fr 1fr; gap:0 32px; align-items:start; }
+  .table-scroll::after { display:none; }
+}
+
+/* RESPONSIVE */
+@media(max-width:680px){
+  .learn-grid,.anchors,.conf-grid,.spiritual,.home-cards { grid-template-columns:1fr; }
+  .header { flex-direction:column; align-items:flex-start; gap:12px; }
+  .global-nav .nav-brand span { display:none; }
+  .dev-body { padding:20px 16px; }
+  .day-header { padding:20px 16px; }
+}
+.month-nav {
+  position:fixed; z-index:998; top:52px; left:0; right:0; height:44px;
+  display:flex; justify-content:center; align-items:stretch; gap:8px; background:#1e2d4a;
+}
+.month-nav a {
+  display:flex; align-items:center; padding:0 14px; color:#f8fafc; text-decoration:none;
+  border-bottom:2px solid transparent; font-size:.85rem;
+}
+.month-nav a[aria-current="page"] { border-bottom-color:#f59e0b; font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAV -->
+<nav class="global-nav">
+  <a class="nav-brand" onclick="showSection('home')">
+    <span class="cross">✝</span><span>November 2026</span>
+  </a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-home" onclick="showSection('home')">
+      <span class="tab-icon">🏠</span> Home
+    </button>
+    <button class="nav-tab" id="tab-map" onclick="showSection('map')">
+      <span class="tab-icon">🗓</span> November Map
+    </button>
+    <button class="nav-tab" id="tab-checklist" onclick="showSection('checklist')">
+      <span class="tab-icon">✅</span> Tracker
+    </button>
+    <button class="nav-tab" id="tab-devotional" onclick="showSection('devotional')">
+      <span class="tab-icon">✝</span> Devotional
+    </button>
+    <a class="nav-tab" href="plan2027.html" style="text-decoration:none">
+      <span class="tab-icon">🧭</span> 2027 Plan
+    </a>
+  </div>
+  <div class="nav-progress">
+    <div class="prog-mini"><div class="prog-mini-bar" id="globalProgBar" style="width:0%"></div></div>
+    <span class="prog-pct" id="globalProgPct">0%</span>
+  </div>
+</nav>
+
+<nav class="month-nav" aria-label="Monthly planners">
+  <a href="november.html" aria-current="page">November 2026</a>
+  <a href="./">December 2026</a>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Saved ✓</div>
+
+<!-- HOME SECTION -->
+<div class="site-section active" id="section-home">
+  <div class="home-section">
+    <div class="cross-hero">✝</div>
+    <p class="sub">Gbenga Ogungbemi · November 2026</p>
+    <h1>Faith First.<br><span>One Thing.</span></h1>
+    <p class="tagline">Your complete November — Map, Tracker, and Devotional<br>in one place.</p>
+    <div class="home-esther">"And do not be conformed to this world, but be transformed by the renewing of your mind." — Romans 12:2</div>
+
+    <!-- TODAY -->
+    <div class="today-card" id="todayCard" hidden>
+      <div class="today-top">
+        <span class="today-label" id="todayLabel">Today</span>
+        <span class="today-count" id="todayCount"></span>
+      </div>
+      <h2 id="todayTitle"></h2>
+      <p class="today-verse" id="todayVerse"></p>
+      <p class="today-focus" id="todayFocus"></p>
+      <button class="today-btn" id="todayBtn">Open today's devotion →</button>
+    </div>
+
+    <div class="home-cards">
+      <button class="home-card" onclick="showSection('map')">
+        <span class="hc-icon">🗓</span>
+        <div class="hc-num">Section 01</div>
+        <h3>November Map</h3>
+        <p>Your monthly rhythm — faith first, the learning stack, PhD and MSc milestones, fixed anchors and the full calendar.</p>
+        <span class="hc-arrow">Open Map →</span>
+      </button>
+      <button class="home-card" onclick="showSection('checklist')">
+        <span class="hc-icon">✅</span>
+        <div class="hc-num">Section 02</div>
+        <h3>Daily Tracker</h3>
+        <p>Week-by-week checklist. Every prayer, study session, mock exam, reading block and milestone.</p>
+        <span class="hc-arrow">Open Tracker →</span>
+      </button>
+      <button class="home-card" onclick="showSection('devotional')">
+        <span class="hc-icon">📖</span>
+        <div class="hc-num">Section 03</div>
+        <h3>30-Day Devotional</h3>
+        <p>Encounter November. Opens with the devotion gate at login, and is emailed at 8am and 8:30pm.</p>
+        <span class="hc-arrow">Open Devotional →</span>
+      </button>
+    </div>
+    <div class="home-progress">
+      <div class="home-progress-row">
+        <span class="hp-label">Tracker</span>
+        <div class="hp-bar"><div class="hp-fill" id="hp-tracker" style="width:0%"></div></div>
+        <span class="hp-pct" id="hp-tracker-pct">0%</span>
+      </div>
+      <div class="home-progress-row">
+        <span class="hp-label">Devotional</span>
+        <div class="hp-bar"><div class="hp-fill" id="hp-devot" style="width:0%"></div></div>
+        <span class="hp-pct" id="hp-devot-pct">0%</span>
+      </div>
+      <div class="home-progress-row">
+        <span class="hp-label">Overall</span>
+        <div class="hp-bar"><div class="hp-fill" id="hp-overall" style="width:0%"></div></div>
+        <span class="hp-pct" id="hp-overall-pct">0%</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="site-section" id="section-map"><div class="page">
+<div class="page">
+  <div class="header">
+    <div class="header-left">
+      <h1>November 2026</h1>
+      <div class="subtitle">Monthly Map — Gbenga Ogungbemi &nbsp;·&nbsp; Faith first. One thing. Every day.</div>
+    </div>
+    <div class="mandate">“One thing is needed.” Luke 10:42</div>
+  </div>
+
+  <div class="esther-banner"><div class="cross">✝</div><div>
+    <span>November Posture — Romans 12:2</span><p>"And do not be conformed to this world, but be transformed by the renewing of your mind."</p>
+  </div></div>
+
+  <div class="alert"><strong>⚡ November Priority</strong> Faith first, then one thing a day. <b>SecAI+ exam: Saturday 14 November.</b> <b>PhD term papers due Monday 30 November</b>, written on Wednesdays and Sundays. The <b>MSc push happens every Monday</b> until the department moves. From 15 November, 30 minutes of <b>architecture</b> a day. The Daily Anchor gates on the laptop hold the line.</div>
+
+  <div class="section-label">This Week — 2 to 7 November</div>
+  <div class="week-one"><div class="num">01</div><div class="action-text">
+    <h3>Start the 60-day run</h3><p>Seal the devotion gate every morning. Monday: send the MSc week-1 email (the template is ready). Every evening: one SecAI+ objective. Wednesday and Sunday: term paper, 90 minutes each.</p>
+  </div></div>
+
+  <div class="section-label">Daily Rhythm — Weekly Template</div>
+  <div class="table-scroll"><table class="daily-table"><thead><tr><th class="col-time">Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th class="fri-head">Fri</th><th class="weekend">Sat</th><th class="weekend">Sun</th></tr></thead><tbody>
+<tr><td class="time-cell">8:00 – 9:00am</td><td><span class="tag bible">Morning Word</span></td><td><span class="tag bible">Morning Word</span></td><td><span class="tag bible">Morning Word</span></td><td><span class="tag bible">Morning Word</span></td><td><span class="tag bible">Morning Word</span></td><td><span class="tag bible">Morning Word</span></td><td><span class="tag bible">Morning Word</span><br><span style="font-size:0.62rem;color:var(--muted)">+ Church prep</span></td></tr>
+<tr><td class="time-cell">Morning drive</td><td><span class="tag mind">🎧 Business book</span></td><td><span class="tag mind">🎧 Business book</span></td><td><span class="tag mind">🎧 Business book</span></td><td><span class="tag mind">🎧 Business book</span></td><td><span class="tag mind">🎧 Business book</span></td><td><span class="tag goal">9:30 – 10:15am<br>Goal Review</span></td><td><span class="tag rest">Church</span></td></tr>
+<tr><td class="time-cell">9:00am – 6:00pm</td><td><span class="tag work">FMBN / ARX AMANI</span></td><td><span class="tag work">FMBN / ARX AMANI</span></td><td><span class="tag work">FMBN / ARX AMANI</span></td><td><span class="tag work">FMBN / ARX AMANI</span></td><td><span class="tag work">FMBN / ARX AMANI</span></td><td><span class="tag secai">10:00am<br><span style="font-size:0.6rem">Learning · 30 min</span></span></td><td><span class="tag rest">Church + Rest</span></td></tr>
+<tr><td class="time-cell">6:00 – 6:30pm</td><td><span class="tag secai">Learning<br><span style="font-size:0.6rem">30 min</span></span><br><span style="font-size:0.58rem;color:var(--muted)">+ MSc push</span></td><td><span class="tag secai">Learning<br><span style="font-size:0.6rem">30 min</span></span></td><td><span class="tag reading">Term paper<br><span style="font-size:0.6rem">6:00 – 7:30pm</span></span></td><td><span class="tag secai">Learning<br><span style="font-size:0.6rem">30 min</span></span></td><td><span class="tag secai">Learning<br><span style="font-size:0.6rem">30 min</span></span></td><td><span class="tag reading">3:00 – 5:00pm<br>Family Reading</span></td><td><span class="tag reading">Term paper<br><span style="font-size:0.6rem">4:00 – 5:30pm</span></span></td></tr>
+<tr><td class="time-cell">7:00 – 9:00pm</td><td><span class="tag rest">Free / Arx Amani</span></td><td><span class="tag rest">Free / Arx Amani</span></td><td><span class="tag rest">Wind down</span></td><td><span class="tag reading">7:00 – 9:00pm<br>Family Reading</span></td><td><span class="tag movie">7:00 – 8:30pm<br>🎬 Movie Night</span></td><td><span class="tag rest">Family</span></td><td><span class="tag rest">Rest</span></td></tr>
+<tr><td class="time-cell">9:00pm</td><td><span class="tag prayer">🙏 Prayer + Bible</span></td><td><span class="tag prayer">🙏 Prayer + Bible</span></td><td><span class="tag prayer">🙏 Prayer + Bible</span></td><td><span class="tag prayer">🙏 Prayer + Bible</span></td><td><span class="tag prayer">🙏 Prayer + Bible</span></td><td><span class="tag prayer">🙏 Prayer + Bible</span></td><td><span class="tag prayer">🙏 Prayer + Bible</span></td></tr>
+<tr><td class="time-cell">11:00pm</td><td><span class="tag rest">😴 Lights out</span></td><td><span class="tag rest">😴 Lights out</span></td><td><span class="tag rest">😴 Lights out</span></td><td><span class="tag rest">😴 Lights out</span></td><td><span class="tag rest">😴 Lights out</span></td><td><span class="tag rest">😴 Lights out</span></td><td><span class="tag rest">😴 Lights out</span></td></tr>
+</tbody></table></div>
+
+  <div class="section-label">Spiritual Architecture — Daily</div>
+  <div class="spiritual">
+    <div class="spirit-card"><div class="s-label">Morning — 8 to 9am</div><h4>The Word First</h4><p>The devotion gate opens when the laptop does. Read the day's devotion, then write what God said and what you'll do. Nothing else opens first.</p></div>
+    <div class="spirit-card"><div class="s-label">Night — 9pm</div><h4>Prayer & Night Bible</h4><p>The evening email brings the day's questions and prayer. Answer one honestly, pray, and tick the day. Close every day the same way.</p></div>
+    <div class="spirit-card"><div class="s-label">Morning Drive</div><h4>Business Books</h4><p>The drive is Arx Amani's classroom. One book at a time on audio, tested on real clients the same week.</p></div>
+    <div class="spirit-card"><div class="s-label">Weekly — Saturday 9:30am</div><h4>Goal Review + 60-Day Grid</h4><p>45 minutes. Look at the grid: devotion and learning, day by day. Consistency, not volume. Adjust and move.</p></div>
+  </div>
+
+  <div class="section-label">Learning Stack — November Targets</div>
+  <div class="learn-grid">
+    <div class="learn-card"><span class="badge secai-b">Priority 1 · until 14 Nov</span><h3>SecAI+<br>CY0-001</h3><p>One objective a night in the SecAI app, then 20 Review cards. One full mock on Tuesday 10 November.</p><div class="target">▸ Mock: Tue 10 Nov<br>▸ Exam: Sat 14 Nov</div></div>
+    <div class="learn-card"><span class="badge coursera-b">Wed + Sun · due 30 Nov</span><h3>PhD<br>Term Papers</h3><p>90-minute writing sessions on Wednesdays and Sundays. Outline by the 4th, full drafts by the 22nd, revised and submitted by the 30th.</p><div class="target">▸ Drafts: Sun 22 Nov<br>▸ Submit: Mon 30 Nov</div></div>
+    <div class="learn-card"><span class="badge thm-b">From 15 Nov</span><h3>Architecture 1<br>System Design</h3><p>30 minutes a day: scaling, caching, queues, databases, consistency. Apply each section to a system you built. The road to a remote architecture role.</p><div class="target">▸ DDIA / System Design Primer<br>▸ Teach back daily</div></div>
+  </div>
+
+  <div class="section-label">Fixed Anchors — Unmovable</div>
+  <div class="anchors">
+    <div class="anchor"><div class="anchor-icon">📖</div><div><h4>Word — Morning & Night</h4><p>Every day. The devotion gate at login, prayer and Bible at 9pm. 30 mornings, 30 nights.</p></div></div>
+    <div class="anchor"><div class="anchor-icon">🎓</div><div><h4>MSc Push — Monday</h4><p>Every Monday, one written step up the ladder, logged and dated, until the department moves.</p></div></div>
+    <div class="anchor"><div class="anchor-icon">📚</div><div><h4>Family Reading — Thu & Sat</h4><p>Thursday 7–9pm. Saturday 3–5pm. Protected, exam week included.</p></div></div>
+    <div class="anchor"><div class="anchor-icon">📊</div><div><h4>Goal Review — Sat 9:30am</h4><p>45 minutes. Spiritual, learning, PhD, MSc, family, work. Score it honestly.</p></div></div>
+    <div class="anchor"><div class="anchor-icon">🎬</div><div><h4>Movie Night — Friday</h4><p>It stays. A rested mind learns more than a crammed one.</p></div></div>
+    <div class="anchor"><div class="anchor-icon">😴</div><div><h4>Lights Out — 11pm</h4><p>He gives His beloved sleep. Rest is part of the race, not a break from it.</p></div></div>
+  </div>
+
+  <div class="section-label">November 2026 — Full Month</div>
+  <div class="month-grid"><div class="month-head">Mon</div><div class="month-head">Tue</div><div class="month-head">Wed</div><div class="month-head">Thu</div><div class="month-head">Fri</div><div class="month-head">Sat</div><div class="month-head">Sun</div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell wknd"><span class="cal-num">1</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note grn">Encounter begins</div></div>
+<div class="cal-cell "><span class="cal-num">2</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note ">MSc push + SecAI+</div></div>
+<div class="cal-cell "><span class="cal-num">3</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note ">SecAI+</div></div>
+<div class="cal-cell "><span class="cal-num">4</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note ">Term paper</div></div>
+<div class="cal-cell "><span class="cal-num">5</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd r"></span><span class="cd s"></span></div><div class="cal-note grn">Family Reading</div></div>
+<div class="cal-cell fri"><span class="cal-num">6</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd m"></span><span class="cd s"></span></div><div class="cal-note pur">Movie Night</div></div>
+<div class="cal-cell wknd"><span class="cal-num">7</span><div class="dot-row"><span class="cd g"></span><span class="cd b"></span><span class="cd p"></span><span class="cd r"></span><span class="cd s"></span></div><div class="cal-note ">Goal review · SecAI+</div></div>
+<div class="cal-cell wknd"><span class="cal-num">8</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note ">Term paper</div></div>
+<div class="cal-cell "><span class="cal-num">9</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note ">MSc push + SecAI+</div></div>
+<div class="cal-cell "><span class="cal-num">10</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note ">SecAI+</div></div>
+<div class="cal-cell "><span class="cal-num">11</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note ">Term paper</div></div>
+<div class="cal-cell "><span class="cal-num">12</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd r"></span><span class="cd s"></span></div><div class="cal-note grn">Family Reading</div></div>
+<div class="cal-cell fri"><span class="cal-num">13</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd m"></span><span class="cd s"></span></div><div class="cal-note pur">Movie Night</div></div>
+<div class="cal-cell wknd" style="background:#fff4e6;outline:2px solid var(--accent);outline-offset:-2px"><span class="cal-num">14</span><div class="dot-row"><span class="cd g"></span><span class="cd b"></span><span class="cd p"></span><span class="cd r"></span></div><div class="cal-note blk" style="font-size:0.64rem">🎯 SecAI+ EXAM</div></div>
+<div class="cal-cell wknd"><span class="cal-num">15</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note ">Term paper</div></div>
+<div class="cal-cell "><span class="cal-num">16</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note ">MSc push + Architecture 1</div></div>
+<div class="cal-cell "><span class="cal-num">17</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note ">Architecture 1</div></div>
+<div class="cal-cell "><span class="cal-num">18</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note ">Term paper</div></div>
+<div class="cal-cell "><span class="cal-num">19</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd r"></span><span class="cd s"></span></div><div class="cal-note grn">Family Reading</div></div>
+<div class="cal-cell fri"><span class="cal-num">20</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd m"></span><span class="cd s"></span></div><div class="cal-note pur">Movie Night</div></div>
+<div class="cal-cell wknd"><span class="cal-num">21</span><div class="dot-row"><span class="cd g"></span><span class="cd b"></span><span class="cd p"></span><span class="cd r"></span><span class="cd s"></span></div><div class="cal-note ">Goal review · Architecture 1</div></div>
+<div class="cal-cell wknd"><span class="cal-num">22</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note ">Term paper</div></div>
+<div class="cal-cell "><span class="cal-num">23</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note ">MSc push + Architecture 1</div></div>
+<div class="cal-cell "><span class="cal-num">24</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note ">Architecture 1</div></div>
+<div class="cal-cell "><span class="cal-num">25</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note ">Term paper</div></div>
+<div class="cal-cell "><span class="cal-num">26</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd r"></span><span class="cd s"></span></div><div class="cal-note grn">Family Reading</div></div>
+<div class="cal-cell fri"><span class="cal-num">27</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd m"></span><span class="cd s"></span></div><div class="cal-note pur">Movie Night</div></div>
+<div class="cal-cell wknd"><span class="cal-num">28</span><div class="dot-row"><span class="cd g"></span><span class="cd b"></span><span class="cd p"></span><span class="cd r"></span><span class="cd s"></span></div><div class="cal-note ">Goal review · Architecture 1</div></div>
+<div class="cal-cell wknd"><span class="cal-num">29</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s" style="background:#0f766e"></span></div><div class="cal-note ">Term paper</div></div>
+<div class="cal-cell " style="background:#fff4e6;outline:2px solid var(--accent);outline-offset:-2px"><span class="cal-num">30</span><div class="dot-row"><span class="cd b"></span><span class="cd p"></span><span class="cd s"></span></div><div class="cal-note blk" style="font-size:0.64rem">📤 Papers due · score November</div></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+<div class="cal-cell empty"></div>
+</div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="ld" style="background:var(--bible)"></div>Morning Word + night Bible</div>
+    <div class="legend-item"><div class="ld" style="background:var(--gold)"></div>Prayer (9pm daily)</div>
+    <div class="legend-item"><div class="ld" style="background:var(--green)"></div>Family Reading (Thu + Sat)</div>
+    <div class="legend-item"><div class="ld" style="background:var(--accent)"></div>Goal Review (Sat 9:30)</div>
+    <div class="legend-item"><div class="ld" style="background:var(--purple)"></div>Movie Night (Fri)</div>
+    <div class="legend-item"><div class="ld" style="background:var(--steel-l)"></div>Learning (SecAI+, then architecture)</div>
+    <div class="legend-item"><div class="ld" style="background:#0f766e"></div>PhD term paper (Wed + Sun)</div>
+  </div>
+
+  <div class="confession">
+    <h2>What November Must Prove by November 30</h2>
+    <div class="conf-grid">
+      <div class="conf-item"><div class="label">The Spiritual Question</div><p>30 devotions sealed in writing. 30 nights closed in prayer. Faith first on the hard days too.</p></div>
+      <div class="conf-item"><div class="label">The Exam Question</div><p>SecAI+ sat on 14 November with a steady mind, after a nightly objective and one full mock. The result met with thanks either way.</p></div>
+      <div class="conf-item"><div class="label">The PhD Question</div><p>Every Wednesday and Sunday session kept. Term papers submitted by 30 November, references checked.</p></div>
+      <div class="conf-item"><div class="label">The MSc Question</div><p>Every Monday push logged. If the supervisor stays silent, the Coordinator and HOD have the dated record by the 23rd.</p></div>
+      <div class="conf-item"><div class="label">The Architecture Question</div><p>From the 15th, a system design section a day, taught back in your own words. The first step toward the remote role.</p></div>
+      <div class="conf-item"><div class="label">The Rest Question</div><p>Family reading on Thursdays and Saturdays, movie night on Fridays, lights out by 11pm.</p></div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Gbenga Ogungbemi — November 2026</span><span>Faith · Growth · Work · Excellence · Family</span></div>
+</div>
+</div></div>
+<div class="site-section" id="section-checklist"><div class="page">
+<div class="page">
+
+  <div class="header">
+    <h1>November 2026 Tracker</h1>
+    <div class="sub">Gbenga Ogungbemi &nbsp;·&nbsp; Daily Accountability</div>
+    <div class="esther">"And do not be conformed to this world, but be transformed by the renewing of your mind." — Romans 12:2</div>
+  </div>
+
+  <div class="score-card" id="scoreCard">
+    <div class="score-item"><span class="score-num green" id="doneCount">0</span><span class="score-label">Completed</span></div>
+    <div class="score-item"><span class="score-num gold" id="totalCount">0</span><span class="score-label">Total Items</span></div>
+    <div class="score-item"><span class="score-num red" id="pctCount">0%</span><span class="score-label">November Score</span></div>
+  </div>
+
+  <div class="progress-label"><span>November Progress</span><span class="progress-pct" id="progressPct">0%</span></div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchWeek(1)">Wk 1<br><span style="font-size:0.55rem">1–7 Nov</span></div>
+    <div class="tab" onclick="switchWeek(2)">Wk 2<br><span style="font-size:0.55rem">8–14 Nov</span></div>
+    <div class="tab" onclick="switchWeek(3)">Wk 3<br><span style="font-size:0.55rem">15–21 Nov</span></div>
+    <div class="tab" onclick="switchWeek(4)">Wk 4<br><span style="font-size:0.55rem">22–28 Nov</span></div>
+    <div class="tab" onclick="switchWeek(5)">Wk 5<br><span style="font-size:0.55rem">29–30 Nov</span></div>
+    </div>
+
+  <div class="week-panel active" id="week-1">
+
+    <div class="section">
+      <div class="section-head goal-h"><span>🔴 Non-Negotiable — Week 1</span><span class="sec-count" id="cnt-w1-crit"></span></div>
+      <div class="check-item" id="w1-start-run" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Install the Daily Anchor and seal the first devotion <span class="item-tag tag-once">Once</span></div><div class="item-sub">2 Nov — the 60-day run begins</div></div></div>
+      <div class="check-item" id="w1-msc-1" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">MSc week 1: formal email to supervisor <span class="item-tag tag-once">Once</span></div><div class="item-sub">Mon 2 Nov — template in Documents/MSc Escalation</div></div></div>
+      <div class="check-item" id="w1-exam-check" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Confirm SecAI+ booking, time and ID <span class="item-tag tag-once">Once</span></div><div class="item-sub">Do it this week, not on the 13th</div></div></div>
+      <div class="check-item" id="w1-paper-outline" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Outline each term paper: sections and evidence needed <span class="item-tag tag-once">Once</span></div><div class="item-sub">By Wed 4 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head bible-h"><span>✝ Spiritual — Week 1</span><span class="sec-count" id="cnt-w1-spirit"></span></div>
+      <div class="check-item" id="w1-word-sun1" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">1 Nov</div></div></div>
+      <div class="check-item" id="w1-prayer-sun1" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">1 Nov</div></div></div>
+      <div class="check-item" id="w1-word-mon2" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">2 Nov</div></div></div>
+      <div class="check-item" id="w1-prayer-mon2" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">2 Nov</div></div></div>
+      <div class="check-item" id="w1-word-tue3" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">3 Nov</div></div></div>
+      <div class="check-item" id="w1-prayer-tue3" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">3 Nov</div></div></div>
+      <div class="check-item" id="w1-word-wed4" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">4 Nov</div></div></div>
+      <div class="check-item" id="w1-prayer-wed4" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">4 Nov</div></div></div>
+      <div class="check-item" id="w1-word-thu5" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">5 Nov</div></div></div>
+      <div class="check-item" id="w1-prayer-thu5" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">5 Nov</div></div></div>
+      <div class="check-item" id="w1-word-fri6" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">6 Nov</div></div></div>
+      <div class="check-item" id="w1-prayer-fri6" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">6 Nov</div></div></div>
+      <div class="check-item" id="w1-word-sat7" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">7 Nov</div></div></div>
+      <div class="check-item" id="w1-prayer-sat7" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">7 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head learn-h"><span>📱 Learning — Week 1</span><span class="sec-count" id="cnt-w1-learn"></span></div>
+      <div class="check-item" id="w1-learn-sun1" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">1 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w1-learn-mon2" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">2 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+      <div class="check-item" id="w1-learn-tue3" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">3 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+      <div class="check-item" id="w1-learn-wed4" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">4 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w1-learn-thu5" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">5 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+      <div class="check-item" id="w1-learn-fri6" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">6 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+      <div class="check-item" id="w1-learn-sat7" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">7 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head spirit-h"><span>📖 Reading — Week 1</span><span class="sec-count" id="cnt-w1-read"></span></div>
+      <div class="check-item" id="w1-book-mon2" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">2 Nov</div></div></div>
+      <div class="check-item" id="w1-book-tue3" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">3 Nov</div></div></div>
+      <div class="check-item" id="w1-book-wed4" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">4 Nov</div></div></div>
+      <div class="check-item" id="w1-book-thu5" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">5 Nov</div></div></div>
+      <div class="check-item" id="w1-book-fri6" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">6 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head family-h"><span>🎬 Family — Week 1</span><span class="sec-count" id="cnt-w1-fam"></span></div>
+      <div class="check-item" id="w1-family-thu5" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Family Reading <span class="item-tag tag-daily">7–9pm</span></div><div class="item-sub">5 Nov</div></div></div>
+      <div class="check-item" id="w1-movie-fri6" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Movie Night <span class="item-tag tag-daily">7–8:30pm</span></div><div class="item-sub">6 Nov</div></div></div>
+      <div class="check-item" id="w1-goal-sat7" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Goal Review + 60-day grid <span class="item-tag tag-daily">9:30am</span></div><div class="item-sub">7 Nov</div></div></div>
+      <div class="check-item" id="w1-family-sat7" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Family Reading <span class="item-tag tag-daily">3–5pm</span></div><div class="item-sub">7 Nov</div></div></div>
+    </div>
+
+  </div>
+
+  <div class="week-panel" id="week-2">
+
+    <div class="section">
+      <div class="section-head goal-h"><span>🔴 Non-Negotiable — Week 2</span><span class="sec-count" id="cnt-w2-crit"></span></div>
+      <div class="check-item" id="w2-msc-2" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">MSc week 2: written follow-up + department visit <span class="item-tag tag-once">Once</span></div><div class="item-sub">Mon 9 Nov</div></div></div>
+      <div class="check-item" id="w2-mock" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Full SecAI+ mock in the Simulate arena <span class="item-tag tag-once">Once</span></div><div class="item-sub">Tue 10 Nov — timed, phone away, score by domain</div></div></div>
+      <div class="check-item" id="w2-exam" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">🎯 Sit the SecAI+ exam <span class="item-tag tag-once">Once</span></div><div class="item-sub">Sat 14 Nov — steady mind, result met with thanks</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head bible-h"><span>✝ Spiritual — Week 2</span><span class="sec-count" id="cnt-w2-spirit"></span></div>
+      <div class="check-item" id="w2-word-sun8" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">8 Nov</div></div></div>
+      <div class="check-item" id="w2-prayer-sun8" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">8 Nov</div></div></div>
+      <div class="check-item" id="w2-word-mon9" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">9 Nov</div></div></div>
+      <div class="check-item" id="w2-prayer-mon9" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">9 Nov</div></div></div>
+      <div class="check-item" id="w2-word-tue10" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">10 Nov</div></div></div>
+      <div class="check-item" id="w2-prayer-tue10" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">10 Nov</div></div></div>
+      <div class="check-item" id="w2-word-wed11" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">11 Nov</div></div></div>
+      <div class="check-item" id="w2-prayer-wed11" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">11 Nov</div></div></div>
+      <div class="check-item" id="w2-word-thu12" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">12 Nov</div></div></div>
+      <div class="check-item" id="w2-prayer-thu12" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">12 Nov</div></div></div>
+      <div class="check-item" id="w2-word-fri13" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">13 Nov</div></div></div>
+      <div class="check-item" id="w2-prayer-fri13" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">13 Nov</div></div></div>
+      <div class="check-item" id="w2-word-sat14" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">14 Nov</div></div></div>
+      <div class="check-item" id="w2-prayer-sat14" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">14 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head learn-h"><span>📱 Learning — Week 2</span><span class="sec-count" id="cnt-w2-learn"></span></div>
+      <div class="check-item" id="w2-learn-sun8" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">8 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w2-learn-mon9" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">9 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+      <div class="check-item" id="w2-learn-tue10" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">10 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+      <div class="check-item" id="w2-learn-wed11" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">11 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w2-learn-thu12" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">12 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+      <div class="check-item" id="w2-learn-fri13" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — SecAI+ <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">13 Nov — 30 min · one objective, then 20 Review cards</div></div></div>
+      <div class="check-item" id="w2-learn-sat14" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — 🎯 SecAI+ exam <span class="item-tag tag-fire">Gate</span></div><div class="item-sub">14 Nov — Sit the exam. Tonight: 10-minute reflection</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head spirit-h"><span>📖 Reading — Week 2</span><span class="sec-count" id="cnt-w2-read"></span></div>
+      <div class="check-item" id="w2-book-mon9" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">9 Nov</div></div></div>
+      <div class="check-item" id="w2-book-tue10" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">10 Nov</div></div></div>
+      <div class="check-item" id="w2-book-wed11" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">11 Nov</div></div></div>
+      <div class="check-item" id="w2-book-thu12" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">12 Nov</div></div></div>
+      <div class="check-item" id="w2-book-fri13" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">13 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head family-h"><span>🎬 Family — Week 2</span><span class="sec-count" id="cnt-w2-fam"></span></div>
+      <div class="check-item" id="w2-family-thu12" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Family Reading <span class="item-tag tag-daily">7–9pm</span></div><div class="item-sub">12 Nov</div></div></div>
+      <div class="check-item" id="w2-movie-fri13" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Movie Night <span class="item-tag tag-daily">7–8:30pm</span></div><div class="item-sub">13 Nov</div></div></div>
+      <div class="check-item" id="w2-goal-sat14" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Goal Review + 60-day grid <span class="item-tag tag-daily">9:30am</span></div><div class="item-sub">14 Nov</div></div></div>
+      <div class="check-item" id="w2-family-sat14" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Family Reading <span class="item-tag tag-daily">3–5pm</span></div><div class="item-sub">14 Nov</div></div></div>
+    </div>
+
+  </div>
+
+  <div class="week-panel" id="week-3">
+
+    <div class="section">
+      <div class="section-head goal-h"><span>🔴 Non-Negotiable — Week 3</span><span class="sec-count" id="cnt-w3-crit"></span></div>
+      <div class="check-item" id="w3-msc-3" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">MSc week 3: write to the Programme Coordinator <span class="item-tag tag-once">Once</span></div><div class="item-sub">Mon 16 Nov — attach the dated log</div></div></div>
+      <div class="check-item" id="w3-arch-start" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Choose the system design resource and start <span class="item-tag tag-once">Once</span></div><div class="item-sub">DDIA or the System Design Primer</div></div></div>
+      <div class="check-item" id="w3-paper-draft" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Term papers: full first drafts <span class="item-tag tag-once">Once</span></div><div class="item-sub">By Sun 22 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head bible-h"><span>✝ Spiritual — Week 3</span><span class="sec-count" id="cnt-w3-spirit"></span></div>
+      <div class="check-item" id="w3-word-sun15" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">15 Nov</div></div></div>
+      <div class="check-item" id="w3-prayer-sun15" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">15 Nov</div></div></div>
+      <div class="check-item" id="w3-word-mon16" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">16 Nov</div></div></div>
+      <div class="check-item" id="w3-prayer-mon16" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">16 Nov</div></div></div>
+      <div class="check-item" id="w3-word-tue17" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">17 Nov</div></div></div>
+      <div class="check-item" id="w3-prayer-tue17" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">17 Nov</div></div></div>
+      <div class="check-item" id="w3-word-wed18" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">18 Nov</div></div></div>
+      <div class="check-item" id="w3-prayer-wed18" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">18 Nov</div></div></div>
+      <div class="check-item" id="w3-word-thu19" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">19 Nov</div></div></div>
+      <div class="check-item" id="w3-prayer-thu19" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">19 Nov</div></div></div>
+      <div class="check-item" id="w3-word-fri20" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">20 Nov</div></div></div>
+      <div class="check-item" id="w3-prayer-fri20" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">20 Nov</div></div></div>
+      <div class="check-item" id="w3-word-sat21" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">21 Nov</div></div></div>
+      <div class="check-item" id="w3-prayer-sat21" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">21 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head learn-h"><span>📱 Learning — Week 3</span><span class="sec-count" id="cnt-w3-learn"></span></div>
+      <div class="check-item" id="w3-learn-sun15" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">15 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w3-learn-mon16" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">16 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+      <div class="check-item" id="w3-learn-tue17" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">17 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+      <div class="check-item" id="w3-learn-wed18" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">18 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w3-learn-thu19" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">19 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+      <div class="check-item" id="w3-learn-fri20" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">20 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+      <div class="check-item" id="w3-learn-sat21" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">21 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head spirit-h"><span>📖 Reading — Week 3</span><span class="sec-count" id="cnt-w3-read"></span></div>
+      <div class="check-item" id="w3-book-mon16" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">16 Nov</div></div></div>
+      <div class="check-item" id="w3-book-tue17" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">17 Nov</div></div></div>
+      <div class="check-item" id="w3-book-wed18" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">18 Nov</div></div></div>
+      <div class="check-item" id="w3-book-thu19" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">19 Nov</div></div></div>
+      <div class="check-item" id="w3-book-fri20" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">20 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head family-h"><span>🎬 Family — Week 3</span><span class="sec-count" id="cnt-w3-fam"></span></div>
+      <div class="check-item" id="w3-family-thu19" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Family Reading <span class="item-tag tag-daily">7–9pm</span></div><div class="item-sub">19 Nov</div></div></div>
+      <div class="check-item" id="w3-movie-fri20" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Movie Night <span class="item-tag tag-daily">7–8:30pm</span></div><div class="item-sub">20 Nov</div></div></div>
+      <div class="check-item" id="w3-goal-sat21" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Goal Review + 60-day grid <span class="item-tag tag-daily">9:30am</span></div><div class="item-sub">21 Nov</div></div></div>
+      <div class="check-item" id="w3-family-sat21" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Family Reading <span class="item-tag tag-daily">3–5pm</span></div><div class="item-sub">21 Nov</div></div></div>
+    </div>
+
+  </div>
+
+  <div class="week-panel" id="week-4">
+
+    <div class="section">
+      <div class="section-head goal-h"><span>🔴 Non-Negotiable — Week 4</span><span class="sec-count" id="cnt-w4-crit"></span></div>
+      <div class="check-item" id="w4-msc-4" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">MSc week 4: request a meeting with the HOD <span class="item-tag tag-once">Once</span></div><div class="item-sub">Mon 23 Nov — ask what the PG regulations allow</div></div></div>
+      <div class="check-item" id="w4-paper-revise" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Term papers: revise, format, check every reference <span class="item-tag tag-once">Once</span></div><div class="item-sub">By Sun 29 Nov</div></div></div>
+      <div class="check-item" id="w4-dec-plan" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Set December: Architecture 2 (AWS Well-Architected) <span class="item-tag tag-once">Once</span></div><div class="item-sub">Sat 28 Nov goal review</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head bible-h"><span>✝ Spiritual — Week 4</span><span class="sec-count" id="cnt-w4-spirit"></span></div>
+      <div class="check-item" id="w4-word-sun22" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">22 Nov</div></div></div>
+      <div class="check-item" id="w4-prayer-sun22" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">22 Nov</div></div></div>
+      <div class="check-item" id="w4-word-mon23" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">23 Nov</div></div></div>
+      <div class="check-item" id="w4-prayer-mon23" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">23 Nov</div></div></div>
+      <div class="check-item" id="w4-word-tue24" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">24 Nov</div></div></div>
+      <div class="check-item" id="w4-prayer-tue24" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">24 Nov</div></div></div>
+      <div class="check-item" id="w4-word-wed25" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">25 Nov</div></div></div>
+      <div class="check-item" id="w4-prayer-wed25" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">25 Nov</div></div></div>
+      <div class="check-item" id="w4-word-thu26" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">26 Nov</div></div></div>
+      <div class="check-item" id="w4-prayer-thu26" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">26 Nov</div></div></div>
+      <div class="check-item" id="w4-word-fri27" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">27 Nov</div></div></div>
+      <div class="check-item" id="w4-prayer-fri27" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">27 Nov</div></div></div>
+      <div class="check-item" id="w4-word-sat28" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">28 Nov</div></div></div>
+      <div class="check-item" id="w4-prayer-sat28" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">28 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head learn-h"><span>📱 Learning — Week 4</span><span class="sec-count" id="cnt-w4-learn"></span></div>
+      <div class="check-item" id="w4-learn-sun22" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">22 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w4-learn-mon23" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">23 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+      <div class="check-item" id="w4-learn-tue24" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">24 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+      <div class="check-item" id="w4-learn-wed25" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">25 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w4-learn-thu26" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">26 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+      <div class="check-item" id="w4-learn-fri27" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">27 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+      <div class="check-item" id="w4-learn-sat28" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Architecture 1 <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">28 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head spirit-h"><span>📖 Reading — Week 4</span><span class="sec-count" id="cnt-w4-read"></span></div>
+      <div class="check-item" id="w4-book-mon23" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">23 Nov</div></div></div>
+      <div class="check-item" id="w4-book-tue24" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Tuesday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">24 Nov</div></div></div>
+      <div class="check-item" id="w4-book-wed25" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Wednesday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">25 Nov</div></div></div>
+      <div class="check-item" id="w4-book-thu26" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">26 Nov</div></div></div>
+      <div class="check-item" id="w4-book-fri27" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">27 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head family-h"><span>🎬 Family — Week 4</span><span class="sec-count" id="cnt-w4-fam"></span></div>
+      <div class="check-item" id="w4-family-thu26" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Thursday — Family Reading <span class="item-tag tag-daily">7–9pm</span></div><div class="item-sub">26 Nov</div></div></div>
+      <div class="check-item" id="w4-movie-fri27" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Friday — Movie Night <span class="item-tag tag-daily">7–8:30pm</span></div><div class="item-sub">27 Nov</div></div></div>
+      <div class="check-item" id="w4-goal-sat28" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Goal Review + 60-day grid <span class="item-tag tag-daily">9:30am</span></div><div class="item-sub">28 Nov</div></div></div>
+      <div class="check-item" id="w4-family-sat28" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Saturday — Family Reading <span class="item-tag tag-daily">3–5pm</span></div><div class="item-sub">28 Nov</div></div></div>
+    </div>
+
+  </div>
+
+  <div class="week-panel" id="week-5">
+
+    <div class="section">
+      <div class="section-head goal-h"><span>🔴 Non-Negotiable — Week 5</span><span class="sec-count" id="cnt-w5-crit"></span></div>
+      <div class="check-item" id="w5-msc-5" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">MSc week 5: formal application if nothing has moved <span class="item-tag tag-once">Once</span></div><div class="item-sub">Mon 30 Nov</div></div></div>
+      <div class="check-item" id="w5-papers-submit" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">📤 Submit the PhD term papers <span class="item-tag tag-once">Once</span></div><div class="item-sub">Mon 30 Nov</div></div></div>
+      <div class="check-item" id="w5-score" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Score November honestly and give thanks <span class="item-tag tag-once">Once</span></div><div class="item-sub">Mon 30 Nov — 60-day grid: how consistent?</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head bible-h"><span>✝ Spiritual — Week 5</span><span class="sec-count" id="cnt-w5-spirit"></span></div>
+      <div class="check-item" id="w5-word-sun29" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">29 Nov</div></div></div>
+      <div class="check-item" id="w5-prayer-sun29" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">29 Nov</div></div></div>
+      <div class="check-item" id="w5-word-mon30" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Morning Word (gate sealed) <span class="item-tag tag-daily">8–9am</span></div><div class="item-sub">30 Nov</div></div></div>
+      <div class="check-item" id="w5-prayer-mon30" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Night Prayer + Bible <span class="item-tag tag-daily">9pm</span></div><div class="item-sub">30 Nov</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head learn-h"><span>📱 Learning — Week 5</span><span class="sec-count" id="cnt-w5-learn"></span></div>
+      <div class="check-item" id="w5-learn-sun29" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Sunday — PhD term paper <span class="item-tag tag-daily">Gate</span></div><div class="item-sub">29 Nov — 90 min · one section, then teach back what you argued</div></div></div>
+      <div class="check-item" id="w5-learn-mon30" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Architecture 1 <span class="item-tag tag-fire">Gate</span></div><div class="item-sub">30 Nov — 30 min · one system design section, applied to NHF Reconciler</div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head spirit-h"><span>📖 Reading — Week 5</span><span class="sec-count" id="cnt-w5-read"></span></div>
+      <div class="check-item" id="w5-book-mon30" onclick="toggle(this)"><div class="checkbox"></div><div class="item-body"><div class="item-text">Monday — Business book on the drive <span class="item-tag tag-daily">Drive</span></div><div class="item-sub">30 Nov</div></div></div>
+    </div>
+
+  </div>
+
+
+  <div class="actions">
+    <button class="btn btn-save" onclick="saveProgress()">💾 Save Progress</button>
+    <button class="btn btn-reset" onclick="resetAll()">Reset All</button>
+  </div>
+
+  <div class="footer"><span>November 2026 — Gbenga Ogungbemi</span><span>Faith · Growth · Work · Excellence</span></div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Progress Saved</div>
+
+</div></div>
+<div class="site-section" id="section-devotional">
+
+<!-- COVER -->
+<div class="dev-cover" id="devCoverPage">
+  <div class="dev-cover-content">
+    <div class="cross-large">✝</div>
+    <h1>Encounter<br><span>November 2026</span></h1>
+    <p class="tagline">A 30-Day Personal Devotional<br>for Gbenga Ogungbemi</p>
+    <div class="themes">
+      <span class="theme-tag">Birthing Transformation</span>
+      <span class="theme-tag">Leadership &amp; Business</span>
+      <span class="theme-tag">Faith, Prayer &amp; Strongholds</span>
+    </div>
+    <p class="esther">"You will keep in perfect peace those whose minds are steadfast, because they trust in you." — Isaiah 26:3</p>
+    <p class="sub">8–9am Morning · 9pm Night · Every Day · Emailed to both inboxes</p>
+    <br>
+    <button class="start-btn" onclick="openToday()">Open Today →</button>
+    <br>
+    <button class="view-list-btn" onclick="devShowList()">View All Days</button>
+  </div>
+</div>
+
+<!-- LIST VIEW -->
+<div id="devListView" style="display:none; background:#0e0e0e; min-height:100vh;">
+  <div class="dev-nav-bar">
+    <span class="logo">✝ Encounter November</span>
+    <span class="nav-day" id="devNavProgress">0 / 32</span>
+  </div>
+  <div class="progress-strip">
+    <div class="prog-bar-wrap"><div class="prog-bar" id="devMainProgBar" style="width:0%"></div></div>
+    <span class="prog-label" id="devMainProgLabel">0%</span>
+  </div>
+  <div class="week-selector">
+    <button class="week-btn active" onclick="filterWeek(0)">All</button>
+    <button class="week-btn" onclick="filterWeek(1)">Week 1<br><span style="font-size:0.55rem">30 Sep–7</span></button>
+    <button class="week-btn" onclick="filterWeek(2)">Week 2<br><span style="font-size:0.55rem">8–14</span></button>
+    <button class="week-btn" onclick="filterWeek(3)">Week 3<br><span style="font-size:0.55rem">15–21</span></button>
+    <button class="week-btn" onclick="filterWeek(4)">Week 4<br><span style="font-size:0.55rem">22–28</span></button>
+    <button class="week-btn" onclick="filterWeek(5)">Week 5<br><span style="font-size:0.55rem">29–31</span></button>
+  </div>
+  <div class="day-list" id="devDayList"></div>
+</div>
+
+<!-- CONTENT VIEW -->
+<div class="dev-content-area" id="devContentView">
+  <div class="dev-nav-bar">
+    <button onclick="devShowList()" style="background:transparent;border:none;color:#888;font-family:'DM Mono',monospace;font-size:0.65rem;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;">← All Days</button>
+    <span class="nav-day" id="devContentDayLabel">Day 1</span>
+  </div>
+  <div id="contentInner"></div>
+</div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+// ═══════════════════════════════════════
+// GLOBAL NAVIGATION
+// ═══════════════════════════════════════
+function showSection(name) {
+  document.querySelectorAll('.site-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const sec = document.getElementById('section-' + name);
+  const tab = document.getElementById('tab-' + name);
+  if (sec) sec.classList.add('active');
+  if (tab) tab.classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'devotional') { initDevotional(); }
+  updateGlobalProgress();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function updateGlobalProgress() {
+  // Tracker progress
+  const allItems = document.querySelectorAll('.check-item');
+  const doneItems = document.querySelectorAll('.check-item.done');
+  const tPct = allItems.length > 0 ? Math.round((doneItems.length / allItems.length) * 100) : 0;
+
+  // Devotional progress
+  const devState = JSON.parse(localStorage.getItem(DEV_STATE_KEY) || '{}');
+  const devDone = Object.values(devState).filter(Boolean).length;
+  const dPct = Math.round((devDone / DEV_TOTAL) * 100);
+
+  const overall = Math.round((tPct + dPct) / 2);
+
+  const gp = document.getElementById('globalProgBar');
+  const gpct = document.getElementById('globalProgPct');
+  if (gp) gp.style.width = overall + '%';
+  if (gpct) gpct.textContent = overall + '%';
+
+  // Home cards
+  const ht = document.getElementById('hp-tracker');
+  const htpct = document.getElementById('hp-tracker-pct');
+  const hd = document.getElementById('hp-devot');
+  const hdpct = document.getElementById('hp-devot-pct');
+  const ho = document.getElementById('hp-overall');
+  const hopct = document.getElementById('hp-overall-pct');
+  if (ht) ht.style.width = tPct + '%';
+  if (htpct) htpct.textContent = tPct + '%';
+  if (hd) hd.style.width = dPct + '%';
+  if (hdpct) hdpct.textContent = dPct + '%';
+  if (ho) ho.style.width = overall + '%';
+  if (hopct) hopct.textContent = overall + '%';
+}
+
+
+// ── Supabase database ────────────────────────────────────
+const sb = supabase.createClient(
+  'https://gzjkgqcikzhjnijgjtqr.supabase.co',
+  'sb_publishable_tDwFEpFb9xSikJ46Mt2ZUQ_nQfaXD5i'
+);
+const STATE_ID = 'november2026';
+const DEV_MONTH = STATE_ID;
+const DEV_STATE_KEY = DEV_MONTH + '_devotional_state';
+
+async function sbRead() {
+  try {
+    const { data, error } = await sb
+      .from('state')
+      .select('tracker,devotional')
+      .eq('id', STATE_ID)
+      .maybeSingle();
+    if (!data) return null;
+    return data;
+  } catch { return null; }
+}
+
+async function sbWrite(data) {
+  try {
+    const { error } = await sb.from('state').upsert({
+      id: STATE_ID,
+      tracker:   data.tracker   || {},
+      devotional: data.devotional || {},
+      updated_at: new Date().toISOString()
+    });
+    if (error) console.error('sbWrite error:', error);
+    return !error;
+  } catch(e) { console.error('sbWrite exception:', e); return false; }
+}
+// ─────────────────────────────────────────────────────────
+
+const STORAGE_KEY = 'november2026_gbenga';
+
+function toggle(el) {
+  el.classList.toggle('done');
+  updateScore();
+}
+
+function updateScore() {
+  const all = document.querySelectorAll('.check-item');
+  const done = document.querySelectorAll('.check-item.done');
+  const total = all.length;
+  const completed = done.length;
+  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  document.getElementById('doneCount').textContent = completed;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('pctCount').textContent = pct + '%';
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+
+  const pctEl = document.getElementById('pctCount');
+  pctEl.className = 'score-num ' + (pct >= 80 ? 'green' : pct >= 50 ? 'gold' : 'red');
+}
+
+async function saveProgress() {
+  const state = {};
+  document.querySelectorAll('.check-item').forEach(el => {
+    state[el.id] = el.classList.contains('done');
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  showToast('Saving…');
+  const devData = JSON.parse(localStorage.getItem(STATE_ID + '_devotional_state') || '{}');
+  const ok = await sbWrite({ tracker: state, devotional: devData });
+  showToast(ok ? 'Synced ✓' : 'Saved locally ✓');
+  updateGlobalProgress();
+}
+
+async function loadProgress() {
+  // 1 — instant render from localStorage cache
+  const raw = localStorage.getItem(STORAGE_KEY);
+  const cached = raw ? JSON.parse(raw) : {};
+  Object.entries(cached).forEach(([id, done]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('done', !!done);
+  });
+  updateScore();
+
+  // 2 — sync from GitHub (source of truth)
+  const ghData = await sbRead();
+  if (ghData && ghData.tracker) {
+    document.querySelectorAll('.check-item').forEach(el => el.classList.remove('done'));
+    Object.entries(ghData.tracker).forEach(([id, done]) => {
+      const el = document.getElementById(id);
+      if (el && done) el.classList.add('done');
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ghData.tracker));
+    if (ghData.devotional) {
+      localStorage.setItem(STATE_ID + '_devotional_state', JSON.stringify(ghData.devotional));
+    }
+    updateScore();
+  }
+
+  // 3 — a devotional month ahead of the planner syncs through its own row
+  if (DEV_MONTH !== STATE_ID) {
+    try {
+      const { data } = await sb.from('state').select('devotional').eq('id', DEV_MONTH).maybeSingle();
+      const local = JSON.parse(localStorage.getItem(DEV_STATE_KEY) || '{}');
+      const merged = Object.assign({}, (data && data.devotional) || {}, local);
+      localStorage.setItem(DEV_STATE_KEY, JSON.stringify(merged));
+      devState = merged;
+      renderList();
+      updateGlobalProgress();
+    } catch {}
+  }
+}
+
+async function sbWriteDev(dev) {
+  try {
+    const { error } = await sb.from('state').upsert({
+      id: DEV_MONTH, tracker: {}, devotional: dev, updated_at: new Date().toISOString()
+    });
+    if (error) console.error('sbWriteDev error:', error);
+    return !error;
+  } catch(e) { console.error('sbWriteDev exception:', e); return false; }
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress for November? This cannot be undone.')) return;
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('done'));
+  localStorage.removeItem(STORAGE_KEY);
+  sbWrite({ tracker: {}, devotional: {} });
+  updateScore();
+  showToast('Reset Complete');
+}
+
+function switchWeek(n) {
+  document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('week-' + n).classList.add('active');
+  document.querySelectorAll('.tab')[n - 1].classList.add('active');
+  updateScore();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Auto-save on every check
+document.querySelectorAll('.check-item').forEach(el => {
+  el.addEventListener('click', () => setTimeout(saveProgress, 100));
+});
+
+loadProgress();
+updateScore();
+
+
+let DEV_TOTAL = DEV_MONTH === 'october2026' ? 32 : 30;   // October: 30 Sep threshold + 31 days
+
+const THEMES = {
+  mind: { label: 'Mind & Spirit', color: 'theme-mind' },
+  womb: { label: 'Fruit of the Womb', color: 'theme-womb' },
+  lead: { label: 'Leadership', color: 'theme-lead' },
+  encounter: { label: 'Encounter with Jesus', color: 'theme-encounter' }
+};
+
+// The devotions live in <month>.json so the morning/evening emails
+// read exactly the same words as this page.
+let days = [];
+const daysReady = fetch(DEV_MONTH + '.json', { cache: 'no-cache' })
+  .then(r => r.json())
+  .then(j => {
+    days = j.days;
+    DEV_TOTAL = days.length;
+    Object.entries(j.themes).forEach(([k, label]) => { THEMES[k] = { label, color: 'theme-' + k }; });
+    if (DEV_MONTH !== 'october2026') dressCover(j);
+    renderList(); updateProgress(); renderToday();
+    const match = location.hash.match(/^#day-(\d+)(?:-(morning|evening))?$/);
+    if (match && days.some(d => d.day === Number(match[1]))) {
+      showSection('devotional');
+      openDay(Number(match[1]));
+    }
+  })
+  .catch(e => console.error('devotional load failed', e));
+
+// Abuja is UTC+1 all year
+function lagosToday() {
+  const t = new Date(Date.now() + 3600000);
+  const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return t.getUTCDate() + ' ' + M[t.getUTCMonth()];
+}
+function todayEntry() { return days.find(d => d.date === lagosToday()); }
+
+// Cover, list header and week labels for a month other than October
+function dressCover(j) {
+  const name = j.month.split(' ')[0];
+  document.querySelector('#devCoverPage h1 span').textContent = j.month;
+  document.querySelector('#devCoverPage .tagline').innerHTML =
+    'A ' + j.days.length + '-Day Personal Devotional<br>for Gbenga Ogungbemi';
+  document.querySelector('#devCoverPage .themes').innerHTML =
+    Object.values(j.themes).map(t => '<span class="theme-tag">' + t + '</span>').join('');
+  document.querySelector('#devListView .logo').textContent = '✝ Encounter ' + name;
+  const wk = document.querySelectorAll('.week-btn span');
+  const last = j.days[j.days.length - 1].day;
+  if (wk.length === 5) { wk[0].textContent = '1–7'; wk[4].textContent = '29–' + last; }
+}
+
+function renderToday() {
+  const d = todayEntry();
+  const card = document.getElementById('todayCard');
+  if (!card || !d) return;
+  card.hidden = false;
+  card.classList.toggle('special', d.day === 0);
+  document.getElementById('todayLabel').textContent =
+    d.day === 0 ? 'Special · Tonight · 30 September' : 'Today · ' + d.dow + ' ' + d.date + ' · Day ' + d.day;
+  document.getElementById('todayCount').hidden = true;
+  document.getElementById('todayTitle').textContent = d.title;
+  document.getElementById('todayVerse').textContent = d.verse + ' — ' + d.verseText;
+  document.getElementById('todayFocus').textContent = d.focus;
+  document.getElementById('todayBtn').onclick = () => { showSection('devotional'); openDay(d.day); };
+}
+
+function openToday() {
+  const d = todayEntry();
+  if (d) openDay(d.day); else devShowList();
+}
+
+let devState = {};
+
+function loadState() {
+  const raw = localStorage.getItem(DEV_STATE_KEY);
+  devState = raw ? JSON.parse(raw) : {};
+}
+
+function saveState() {
+  localStorage.setItem(DEV_STATE_KEY, JSON.stringify(devState));
+}
+
+function markDone(dayNum) {
+  devState['day_' + dayNum] = true;
+  saveState();
+  renderList();
+  updateProgress();
+}
+
+function isDone(dayNum) {
+  return !!devState['day_' + dayNum];
+}
+
+function updateProgress() {
+  const done = days.filter(d => isDone(d.day)).length;
+  const pct = Math.round((done / DEV_TOTAL) * 100);
+  const pb = document.getElementById('devMainProgBar');
+  const pl = document.getElementById('devMainProgLabel');
+  const np = document.getElementById('devNavProgress');
+  if (pb) pb.style.width = pct + '%';
+  if (pl) pl.textContent = pct + '%';
+  if (np) np.textContent = done + ' / ' + DEV_TOTAL;
+}
+
+let currentWeekFilter = 0;
+
+function filterWeek(w) {
+  currentWeekFilter = w;
+  document.querySelectorAll('.week-btn').forEach((b, i) => b.classList.toggle('active', i === w));
+  renderList();
+}
+
+function renderList() {
+  const container = document.getElementById('devDayList');
+  if (!container) return;
+
+  const weekRanges = [[0,31],[0,7],[8,14],[15,21],[22,28],[29,31]];
+  const [start, end] = weekRanges[currentWeekFilter];
+  const filtered = days.filter(d => d.day >= start && d.day <= end);
+
+  container.innerHTML = filtered.map(d => {
+    const done = isDone(d.day);
+    const theme = THEMES[d.theme];
+    return `<button class="day-btn ${done ? 'done' : ''}" onclick="openDay(${d.day})">
+      <span class="day-num">${d.day === 0 ? '✦' : d.day}</span>
+      <div class="day-info">
+        <div class="day-title">${d.title}</div>
+        <div class="day-theme-tag">${d.date} · ${theme.label}</div>
+      </div>
+      <div class="day-check">${done ? '✓' : ''}</div>
+    </button>`;
+  }).join('');
+
+  updateProgress();
+}
+
+function openDay(num) {
+  const d = days.find(x => x.day === num);
+  if (!d) return;
+
+  document.getElementById('devListView').style.display = 'none';
+  document.getElementById('devCoverPage').style.display = 'none';
+
+  const cv = document.getElementById('devContentView');
+  cv.style.display = 'block';
+  const dayName = d.day === 0 ? 'Threshold' : 'Day ' + d.day;
+  document.getElementById('devContentDayLabel').textContent = dayName + ' — ' + d.date;
+
+  const theme = THEMES[d.theme];
+  const done = isDone(d.day);
+  const nextDay = days.some(x => x.day === d.day + 1) ? d.day + 1 : null;
+
+  const reflLines = d.reflection.split('\n\n').map(p => `<p>${p}</p>`).join('');
+  const qLines = d.questions.map((q,i) => `<li>${q}</li>`).join('');
+
+  document.getElementById('contentInner').innerHTML = `
+    <div class="day-header ${theme.color}">
+      <div class="day-label">${dayName} · ${d.dow} ${d.date} · ${theme.label}</div>
+      <h2>${d.title}</h2>
+      <span class="focus-tag">${theme.label.toUpperCase()}</span>
+    </div>
+    <div class="dev-body">
+      <div class="focus-strip"><b>Today's focus</b>${d.focus}</div>
+      <div class="scripture-block">
+        <span class="ref">📖 ${d.verse}</span>
+        <blockquote>${d.verseText}</blockquote>
+      </div>
+      <div class="dev-section">
+        <h3>Reflection</h3>
+        ${reflLines}
+      </div>
+      <div class="study-questions">
+        <h3>Study Questions — Go Deep</h3>
+        <ol>${qLines}</ol>
+      </div>
+      <div class="declaration-block">
+        <h3>Declaration</h3>
+        <p>${d.declaration}</p>
+      </div>
+      <div class="prayer-block">
+        <h3>Prayer</h3>
+        <p>${d.prayer}</p>
+      </div>
+      <div class="action-strip">
+        <button class="btn-back" onclick="devShowList()">← Back</button>
+        ${done ? '<button class="btn-done" style="background:#555;cursor:default;">✓ Completed</button>'
+          : `<button class="btn-done" onclick="completedDay(${d.day})">Mark as Done ✓</button>`}
+        ${nextDay !== null ? `<button class="btn-next" onclick="openDay(${nextDay})">Day ${nextDay} →</button>` : ''}
+      </div>
+    </div>`;
+
+  window.scrollTo(0, 0);
+}
+
+function completedDay(num) {
+  markDone(num);
+  openDay(num);
+}
+
+function devShowList() {
+  document.getElementById('devCoverPage').style.display = 'none';
+  document.getElementById('devContentView').style.display = 'none';
+  document.getElementById('devListView').style.display = 'block';
+  renderList();
+  updateProgress();
+}
+
+loadState();
+
+
+// Patch devotional to update global + sync to GitHub
+const _origDevSave = saveState;
+function saveState() {
+  localStorage.setItem(DEV_STATE_KEY, JSON.stringify(devState));
+  if (DEV_MONTH !== STATE_ID) sbWriteDev(devState);
+  else sbWrite({ tracker: JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'), devotional: devState });
+  updateGlobalProgress();
+}
+
+let devInitialized = false;
+function initDevotional() {
+  if (!devInitialized) {
+    devInitialized = true;
+    loadState();
+  }
+  updateProgress();
+  devShowList();
+}
+
+// Init global progress on load
+window.addEventListener('load', function() {
+  updateScore();
+  updateGlobalProgress();
+});
+
+</script>
+</body>
+</html>
