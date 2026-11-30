@@ -124,6 +124,8 @@ def morning(d, themes, month):
     body += box(label("📖 " + E(d["verse"])) +
                 p(E(d["verseText"]), "margin:0;font-style:italic;font-size:18px;color:#111827;"),
                 "#f8f2e6", "#d97706", "20px 22px")
+    if d.get("verseSource"):
+        body += p(E(d["verseSource"]), "font-size:13px;color:#64748b;")
     body += label("Reflection", "#64748b")
     body += "".join(p(E(para)) for para in d["reflection"].split("\n\n"))
     body += box(label("Declaration", "#f59e0b") +
@@ -134,7 +136,8 @@ def morning(d, themes, month):
     body += button("Open the morning devotion →", link)
     subject = f"☀ {subject_tag(d)} · {d['title']} — {d['verse']}"
     pre = f"{d['verse']} · {d['focus']}"
-    text = (f"{day_name(d)} · {d['dow']} {d['date']}\n{d['title']}\n\n{d['verse']}\n{d['verseText']}\n\n"
+    scripture = d["verseText"] + ("\n" + d["verseSource"] if d.get("verseSource") else "")
+    text = (f"{day_name(d)} · {d['dow']} {d['date']}\n{d['title']}\n\n{d['verse']}\n{scripture}\n\n"
             f"TODAY'S FOCUS\n{d['focus']}\n\n{d['reflection']}\n\nDECLARATION\n{d['declaration']}\n\n{link}\n")
     return subject, shell(pre, head, body, month), text
 
@@ -145,8 +148,8 @@ def evening(d, nxt, month):
                   d["title"], "Close the day the same way, whatever it delivered.", "", "linear-gradient(135deg,#1a0635,#0d1526)")
     qs = "".join(f'<li style="margin:0 0 10px;font-size:16px;line-height:1.55;color:#1f2937;">{E(q)}</li>' for q in d["questions"])
     body = ""
-    if month == "December 2026":
-        body += box(label("Review today’s action") + p(E(d["focus"])), "#fdf3e2", "#f59e0b")
+    if d.get("eveningReflection"):
+        body += label("Evening reflection", "#64748b") + p(E(d["eveningReflection"]))
     body += label("Evening journal", "#64748b")
     body += f'<ol style="margin:0 0 22px;padding-left:22px;">{qs}</ol>'
     body += box(label("Prayer", "#fecdd3") + p(E(d["prayer"]), "margin:0;color:#ffffff;font-family:Arial,Helvetica,sans-serif;"),
@@ -163,7 +166,7 @@ def evening(d, nxt, month):
     body += button("Open the evening devotion →", link)
     subject = f"🌙 Tonight’s prayer · {subject_tag(d)} · {d['title']}"
     pre = d["questions"][0]
-    review = f"REVIEW TODAY’S ACTION\n{d['focus']}\n\n" if month == "December 2026" else ""
+    review = f"EVENING REFLECTION\n{d['eveningReflection']}\n\n" if d.get("eveningReflection") else ""
     text = (f"{day_name(d)} · {d['dow']} {d['date']} · 9pm\n{d['title']}\n\n{review}EVENING JOURNAL\n" +
             "\n".join(f"{i}. {q}" for i, q in enumerate(d["questions"], 1)) +
             f"\n\nPRAYER\n{d['prayer']}\n\n" + (f"TOMORROW\n{nxt['title']} — {nxt['verse']}\n\n" if nxt else "") + link + "\n")
