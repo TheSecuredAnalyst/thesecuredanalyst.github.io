@@ -1174,6 +1174,7 @@ function openDay(num, edition = 'morning') {
   const nextDay = days.some(x => x.day === d.day + 1) ? d.day + 1 : null;
 
   const reflLines = d.reflection.split('\n\n').map(p => `<p>${p}</p>`).join('');
+  const eveningLines = d.eveningReflection.split('\n\n').map(p => `<p>${p}</p>`).join('');
   const qLines = d.questions.map(q => `<li>${q}</li>`).join('');
 
   document.getElementById('contentInner').innerHTML = `
@@ -1192,11 +1193,15 @@ function openDay(num, edition = 'morning') {
           <blockquote>${d.verseText}</blockquote>
           <p>${d.verseSource}</p>
         </div>
+        <div class="scripture-block">
+          <span class="ref">Read alongside · ${d.companionVerse}</span>
+          <blockquote>${d.companionVerseText}</blockquote>
+        </div>
         <div class="dev-section"><h3>Reflection</h3>${reflLines}</div>
         <div class="focus-strip"><b>Today’s action</b>${d.focus}</div>
         <div class="declaration-block"><h3>Declaration</h3><p>${d.declaration}</p></div>`
       : `
-        <div class="dev-section"><h3>Evening reflection</h3><p>${d.eveningReflection}</p></div>
+        <div class="dev-section"><h3>Evening reflection</h3><p>Return to ${d.verse} and ${d.companionVerse}.</p>${eveningLines}</div>
         <div class="study-questions"><h3>Evening journal</h3><ol>${qLines}</ol></div>
         <div class="prayer-block"><h3>Prayer</h3><p>${d.prayer}</p></div>`}
       <div class="action-strip">
