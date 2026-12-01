@@ -7,7 +7,7 @@
 <meta name="description" content="An open-source web page that explains what your Linux PC is doing in plain English, with safe one-click fixes and an optional local AI helper.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="hostwatch: what is my PC actually doing?">
-<meta property="og:description" content="Plain-English answers about your Linux PC, safe one-click fixes with undo, and nothing leaves your machine. Open source, MIT.">
+<meta property="og:description" content="Plain-English answers about your Linux PCs, safe one-click fixes with undo, and every machine on your network on one screen. Open source, MIT.">
 <meta property="og:url" content="https://thesecuredanalyst.github.io/hostwatch/">
 <meta property="og:image" content="https://thesecuredanalyst.github.io/hostwatch/screenshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -122,6 +122,7 @@
     <a href="#why">Why</a>
     <a href="#install">Install</a>
     <a href="#how">How it works</a>
+    <a href="#machines">Many machines</a>
     <a href="#safety">Safety</a>
     <a href="https://github.com/TheSecuredAnalyst/hostwatch" target="_blank" rel="noopener" class="cta">GitHub ↗</a>
   </div>
@@ -208,6 +209,35 @@
       <div class="card"><div class="n">03 · teach</div><h3>"Why this matters"</h3><p>Every reading explains itself. RAM is your desk, swap is the filing cabinet, and that's why a full desk feels slow.</p></div>
       <div class="card"><div class="n">04 · ask</div><h3>A local AI, optional</h3><p>Ask "what's draining my battery?" and a model running on your own machine through Ollama answers from your real readings.</p></div>
       <div class="card"><div class="n">05 · fix</div><h3>One click, with undo</h3><p>Slow an app down, close it, or free up disk space. Every fix is previewed first and logged.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="machines">
+  <div class="wrap" style="padding-top:20px">
+    <div class="kicker">New in 0.2 · several machines</div>
+    <h2>Every machine on your network, one screen.</h2>
+    <div class="story">
+      <div>
+        <p>Open <code>/machines</code> and you get a card for every computer you look after: health, CPU, temperature, disk and
+          whatever is busiest right now. Click one and you see its full page, live, straight from that machine.
+          <span>Nothing is merged</span>. Each machine keeps its own history and answers for itself.</p>
+        <p>Adding a machine works like pairing Bluetooth headphones. Click <span>Find machines</span>, pick one, and both screens
+          show the same 6-digit code. If they match, click Allow. There are no keys to copy, no tokens to paste, and no
+          passwords stored anywhere.</p>
+        <p>I wanted it to feel like Sophos Central does for endpoints, without a cloud in the middle. Servers you already
+          manage over SSH can be added with your existing keys.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">// what happens when you click pair</div>
+        <ul class="findings">
+          <li><b>Identity</b>: every install creates its own key and certificate. The device ID is the fingerprint.</li>
+          <li><b>The code</b> comes from both certificates plus random values each side commits to first, so a machine in the middle can't make the codes match.</li>
+          <li><b>After that</b>: mutual TLS with pinned fingerprints. Strangers on the network get nothing.</li>
+          <li><b>Read-only</b> from the central screen. Fixes stay on the machine itself.</li>
+          <li><b>Unpair</b> from either side and access stops at once.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
