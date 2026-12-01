@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hostwatch · What is my PC doing? · The Secured Analyst</title>
+<meta name="description" content="An open-source web page that explains what your Linux PC is doing in plain English, with safe one-click fixes and an optional local AI helper.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="hostwatch: what is my PC actually doing?">
+<meta property="og:description" content="Plain-English answers about your Linux PC, safe one-click fixes with undo, and nothing leaves your machine. Open source, MIT.">
+<meta property="og:url" content="https://thesecuredanalyst.github.io/hostwatch/">
+<meta property="og:image" content="https://thesecuredanalyst.github.io/hostwatch/screenshot.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080b10; --bg2:#11171f; --panel:#0e131b; --line:rgba(127,165,160,.14);
+    --green:#33d6b8; --cyan:#e3a85a; --amber:#e3a85a; --text:#cdd6df; --muted:#7f8a96; --head:#f2f5f8;
+    --mono:'IBM Plex Mono', ui-monospace, monospace; --sans:'IBM Plex Mono', ui-monospace, monospace;
+    --serif:'Fraunces', Georgia, serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; overflow-x:hidden; }
+  .bg-grid{ position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:linear-gradient(rgba(51,214,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(51,214,184,0.05) 1px, transparent 1px);
+    background-size:42px 42px; mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 90%); }
+  .bg-glow{ position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:radial-gradient(600px 400px at 15% 10%, rgba(51,214,184,0.10), transparent 60%),
+      radial-gradient(700px 500px at 90% 20%, rgba(227,168,90,0.08), transparent 60%); }
+  section, header, footer, nav{ position:relative; z-index:2; }
+  nav{ position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+    padding:18px clamp(20px,6vw,72px); background:rgba(7,11,15,0.7); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  .brand{ font-family:var(--mono); font-weight:700; font-size:17px; letter-spacing:0.5px; color:var(--text); text-decoration:none; display:flex; align-items:center; gap:10px; }
+  .brand .dot{ width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 14px var(--green); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.45; transform:scale(0.78);} }
+  .brand .accent{ color:var(--green); }
+  .navlinks{ display:flex; gap:clamp(14px,2.6vw,34px); align-items:center; }
+  .navlinks a{ color:var(--muted); text-decoration:none; font-family:var(--mono); font-size:13.5px; transition:color .2s; }
+  .navlinks a:hover{ color:var(--green); }
+  .navlinks a.cta{ color:var(--bg); background:var(--green); padding:9px 18px; border-radius:3px; font-weight:700; box-shadow:0 8px 26px rgba(51,214,184,0.25); }
+  @media(max-width:720px){ .navlinks a:not(.cta){ display:none; } }
+
+  .hero{ padding:90px clamp(20px,6vw,72px) 40px; max-width:1180px; margin:0 auto; }
+  .term-tag{ display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:13px; color:var(--green);
+    border:1px solid var(--line); background:rgba(51,214,184,0.05); padding:8px 16px; border-radius:999px; margin-bottom:28px; }
+  h1{ font-family:var(--serif); color:var(--head); font-size:clamp(36px, 6.4vw, 68px); font-weight:700; line-height:1.06; letter-spacing:-1.5px; max-width:900px; }
+  h1 .grad{ background:linear-gradient(120deg, var(--green), var(--cyan) 60%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead{ margin-top:24px; font-size:clamp(16px,2.1vw,19px); color:var(--muted); max-width:680px; }
+  .lead span{ color:var(--text); font-weight:600; }
+  .actions{ display:flex; flex-wrap:wrap; gap:16px; margin-top:34px; }
+  .btn{ font-family:var(--mono); font-weight:700; font-size:14px; padding:14px 28px; border-radius:3px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px; transition:transform .2s, filter .2s; }
+  .btn-primary{ background:var(--green); color:#080b10; box-shadow:0 14px 40px rgba(51,214,184,0.22); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--text); background:rgba(255,255,255,0.02); }
+  .btn:hover{ transform:translateY(-2px); filter:brightness(1.08); }
+  .meta{ display:flex; flex-wrap:wrap; gap:34px; margin-top:48px; font-family:var(--mono); font-size:13px; color:var(--muted); }
+  .meta b{ color:var(--green); font-size:22px; display:block; font-family:var(--sans); }
+
+  .shot{ max-width:1180px; margin:20px auto 0; padding:0 clamp(20px,6vw,72px); }
+  .frame{ background:#03070a; border:1px solid var(--line); border-radius:3px; overflow:hidden; box-shadow:0 30px 90px rgba(0,0,0,0.5); }
+  .frame-bar{ display:flex; gap:8px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .frame-bar i{ width:11px; height:11px; border-radius:50%; background:#2a3440; display:inline-block; }
+  .frame-bar span{ margin-left:10px; }
+  .frame img{ display:block; width:100%; height:auto; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:90px clamp(20px,6vw,72px); }
+  .kicker{ font-family:var(--mono); font-size:13px; letter-spacing:2.5px; text-transform:uppercase; color:var(--green); margin-bottom:14px; display:flex; align-items:center; gap:12px; }
+  .kicker::before{ content:''; width:28px; height:1px; background:var(--green); display:inline-block; }
+  h2{ font-family:var(--serif); color:var(--head); font-size:clamp(28px,4.4vw,42px); font-weight:700; letter-spacing:-1px; max-width:720px; }
+  .story{ display:grid; grid-template-columns:1.2fr 1fr; gap:56px; margin-top:44px; align-items:start; }
+  @media(max-width:860px){ .story{ grid-template-columns:1fr; } }
+  .story p{ color:var(--muted); margin-bottom:16px; font-size:16px; }
+  .story p span{ color:var(--text); font-weight:600; }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:3px; padding:26px; }
+  .panel-title{ font-family:var(--mono); font-size:13px; color:var(--green); margin-bottom:16px; }
+  .findings{ list-style:none; display:flex; flex-direction:column; gap:12px; font-size:14.5px; color:var(--muted); }
+  .findings b{ color:var(--text); font-family:var(--mono); font-size:13.5px; }
+
+  .install{ margin-top:36px; }
+  .cmd{ display:flex; align-items:center; gap:12px; background:#03070a; border:1px solid var(--line); border-radius:3px; padding:16px 18px; margin-top:14px; }
+  .cmd code{ flex:1; font-family:var(--mono); font-size:13.5px; color:var(--green); overflow-x:auto; white-space:nowrap; }
+  .cmd code::before{ content:'$ '; color:var(--muted); }
+  .copy{ font-family:var(--mono); font-size:12px; font-weight:700; color:var(--text); background:rgba(255,255,255,0.04);
+    border:1px solid var(--line); border-radius:3px; padding:7px 12px; cursor:pointer; flex-shrink:0; }
+  .copy:hover{ border-color:var(--green); color:var(--green); }
+  .note{ color:var(--muted); font-size:14px; margin-top:12px; max-width:760px; }
+  .note a, .story a, .sec-list a{ color:var(--cyan); }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:18px; margin-top:44px; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:3px; padding:24px; transition:transform .25s, border-color .25s; }
+  .card:hover{ transform:translateY(-4px); border-color:rgba(51,214,184,0.4); }
+  .card .n{ font-family:var(--mono); color:var(--green); font-size:13px; }
+  .card h3{ font-family:var(--serif); color:var(--head); font-size:20px; margin:6px 0 8px; }
+  .card p{ color:var(--muted); font-size:14px; }
+
+  .sec{ display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:44px; }
+  @media(max-width:860px){ .sec{ grid-template-columns:1fr; } }
+  .sec-list{ list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .sec-list li{ display:flex; gap:12px; color:var(--muted); font-size:15px; }
+  .sec-list li::before{ content:'›'; color:var(--green); font-weight:700; font-family:var(--mono); }
+  .sec-list b{ color:var(--text); }
+  table{ width:100%; border-collapse:collapse; font-size:14px; }
+  td, th{ text-align:left; padding:11px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ font-family:var(--mono); font-size:12px; color:var(--green); font-weight:500; letter-spacing:1px; text-transform:uppercase; }
+  td{ color:var(--muted); } td:first-child{ color:var(--text); font-weight:600; padding-right:16px; white-space:nowrap; }
+
+  footer{ border-top:1px solid var(--line); padding:34px clamp(20px,6vw,72px); display:flex; flex-wrap:wrap; gap:16px;
+    align-items:center; justify-content:space-between; font-family:var(--mono); font-size:12.5px; color:var(--muted); }
+  footer a{ color:var(--muted); text-decoration:none; } footer a:hover{ color:var(--green); }
+  footer .links{ display:flex; gap:22px; }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav>
+  <a href="/" class="brand"><span class="dot"></span>gbenga<span class="accent">@</span>arxamani</a>
+  <div class="navlinks">
+    <a href="#why">Why</a>
+    <a href="#install">Install</a>
+    <a href="#how">How it works</a>
+    <a href="#safety">Safety</a>
+    <a href="https://github.com/TheSecuredAnalyst/hostwatch" target="_blank" rel="noopener" class="cta">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="term-tag">● open source · Linux · MIT</div>
+  <h1>What is my PC <span class="grad">actually</span> doing?</h1>
+  <p class="lead">hostwatch is a small web page that runs on your own computer and answers that question in
+    <span>plain English</span>: what's running, why the fan is loud, where the battery went. It can also fix the common
+    problems for you, <span>safely, with an undo</span>.</p>
+  <div class="actions">
+    <a href="#install" class="btn btn-primary">▸ Install in one line</a>
+    <a href="https://github.com/TheSecuredAnalyst/hostwatch" target="_blank" rel="noopener" class="btn btn-ghost">View the code →</a>
+  </div>
+  <div class="meta">
+    <div><b>~1%</b>of one CPU core</div>
+    <div><b>0 bytes</b>leave your machine</div>
+    <div><b>1 line</b>to install, no sudo</div>
+  </div>
+</header>
+
+<div class="shot">
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>127.0.0.1:8765 · hostwatch</span></div>
+    <img src="screenshot.jpg" alt="The hostwatch dashboard: processor, temperature, memory, battery and disk tiles, plain-English advice about a busy app, and a list of what is using the computer." width="1489" height="812" loading="lazy">
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="kicker">Why I built it</div>
+    <h2>My laptop was running hot, and I had to dig to find out why.</h2>
+    <div class="story">
+      <div>
+        <p>I do this for a living, and it still took me a while to figure out. My laptop got hot every time I opened my
+          projects folder in VS Code. The answer was buried in process lists: the folder held
+          <span>17 GB and half a million files</span>, and the editor was trying to watch and index every one of them.</p>
+        <p>Most people would never get that far. They'd see <code>kworker</code>, <code>Xwayland</code> and
+          <code>gnome-shell</code> in a task manager, have no idea which one matters, and either live with it or start
+          killing things at random.</p>
+        <p>So I built the tool I wanted to hand them. It explains every process in words anyone can follow, keeps a
+          history so you can see <span>what happened at 2pm</span>, not just right now, and offers fixes that go through a
+          proper safety model. I spend my days thinking about what software is allowed to do to a system, and I didn't
+          want an "optimizer" that just kills things.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">// what it found on my own laptop, first night</div>
+        <ul class="findings">
+          <li><b>VS Code</b> sitting at 48% of a CPU core all evening, while I was on battery</li>
+          <li><b>2.6 GB</b> of old system logs, trimmed to 500 MB</li>
+          <li><b>21 old app versions</b> kept by Snap after updates</li>
+          <li><b>3.7 GB</b> freed in three clicks, each one behind the normal password prompt</li>
+          <li>And a funny one: the local AI answering my questions was the hottest thing on the machine</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap" style="padding-top:20px">
+    <div class="kicker">Install</div>
+    <h2>One line. No admin password.</h2>
+    <div class="install">
+      <div class="cmd"><code id="c1">curl -fsSL https://raw.githubusercontent.com/TheSecuredAnalyst/hostwatch/main/install.sh | bash</code><button class="copy" data-copy="c1">Copy</button></div>
+      <p class="note">It installs into your home folder, starts at every login, adds <b>hostwatch</b> to your app menu and opens
+        <code>http://127.0.0.1:8765</code>. You need Linux and Python 3.10+. Prefer to read it first?
+        <a href="https://github.com/TheSecuredAnalyst/hostwatch/blob/main/install.sh" target="_blank" rel="noopener">Here's the script</a>. It's short.</p>
+      <div class="cmd"><code id="c2">curl -fsSL https://raw.githubusercontent.com/TheSecuredAnalyst/hostwatch/main/install.sh | bash -s -- --admin</code><button class="copy" data-copy="c2">Copy</button></div>
+      <p class="note">Add <code>--admin</code> to also enable the "Free up space" clean-ups. It asks for your password once to install
+        <a href="https://github.com/TheSecuredAnalyst/hostmedic" target="_blank" rel="noopener">hostmedic</a> system-wide.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap" style="padding-top:20px">
+    <div class="kicker">How it works</div>
+    <h2>Explain, suggest, teach, and only then fix.</h2>
+    <div class="grid">
+      <div class="card"><div class="n">01 · explain</div><h3>Every process, in plain words</h3><p>"X11 compatibility layer", not <code>Xwayland</code>. What it does, and whether it's safe to close.</p></div>
+      <div class="card"><div class="n">02 · suggest</div><h3>Advice that works offline</h3><p>Fixed rules for heat, busy apps, battery drain, memory and disk space. No AI needed, and the same answer every time.</p></div>
+      <div class="card"><div class="n">03 · teach</div><h3>"Why this matters"</h3><p>Every reading explains itself. RAM is your desk, swap is the filing cabinet, and that's why a full desk feels slow.</p></div>
+      <div class="card"><div class="n">04 · ask</div><h3>A local AI, optional</h3><p>Ask "what's draining my battery?" and a model running on your own machine through Ollama answers from your real readings.</p></div>
+      <div class="card"><div class="n">05 · fix</div><h3>One click, with undo</h3><p>Slow an app down, close it, or free up disk space. Every fix is previewed first and logged.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap" style="padding-top:20px">
+    <div class="kicker">Built like a security tool</div>
+    <h2>A fix button is a privilege. I treated it like one.</h2>
+    <div class="sec">
+      <ul class="sec-list">
+        <li><span><b>hostwatch never acts on its own.</b> Every fix goes through <a href="https://github.com/TheSecuredAnalyst/hostmedic" target="_blank" rel="noopener">hostmedic</a>'s fixed action catalogue. There are no shell commands, and an AI can't invent new actions.</span></li>
+        <li><span><b>Preview, then a one-time token.</b> You see the dry run, and only what you just saw can run, within 5 minutes.</span></li>
+        <li><span><b>Protected processes are refused,</b> for example your desktop, databases, other users' programs, and hostwatch itself. A reused process ID is caught by checking name and start time.</span></li>
+        <li><span><b>Root only via the root-owned copy.</b> Admin clean-ups use pkexec and run only the root-owned system install, never a copy any user process could edit.</span></li>
+        <li><span><b>Local by design.</b> The page binds to 127.0.0.1 and rejects DNS rebinding and cross-site posts. Fix requests must come from the same Linux account, which is checked against the kernel's socket table.</span></li>
+        <li><span><b>Secrets are redacted</b> from command lines before anything is stored.</span></li>
+      </ul>
+      <div class="panel">
+        <div class="panel-title">// what the buttons do</div>
+        <table>
+          <tr><th>Button</th><th>Effect</th><th>Undo</th></tr>
+          <tr><td>Slow it down</td><td>Lowers an app's priority. It keeps running; other apps go first.</td><td>Reopen the app</td></tr>
+          <tr><td>Close it</td><td>Asks the app to quit, and forces it after 10 s.</td><td>Starts it again</td></tr>
+          <tr><td>Free up space</td><td>Old logs, update downloads, old Snap versions, crash reports, unused packages.</td><td>Packages: yes</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:50px">
+      <a href="https://github.com/TheSecuredAnalyst/hostwatch" target="_blank" rel="noopener" class="btn btn-primary">★ Star it on GitHub</a>
+      <a href="https://github.com/TheSecuredAnalyst/hostwatch/issues" target="_blank" rel="noopener" class="btn btn-ghost">Suggest a process for the guide →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="yr"></span> Oluwagbenga Ogungbemi · The Secured Analyst</div>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="https://github.com/TheSecuredAnalyst" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/oluwagbengasamuel" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const text = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select & copy'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  }));
+</script>
+</body>
+</html>
