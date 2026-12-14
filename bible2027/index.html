@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bible 2027 Challenge: read it, know it</title>
+<meta name="description" content="Read the whole Bible in 2027: choose a pace from one month to six months, keep a streak, take Bible quizzes and memorise a verse every week.">
+<meta property="og:title" content="Bible 2027 Challenge">
+<meta property="og:description" content="The whole Bible in 1 to 6 months. Streaks, side quests, quizzes and 52 memory verses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thesecuredanalyst.github.io/bible2027/">
+<meta name="theme-color" content="#0d1526">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#today"><span class="cross">✝</span> Bible <em>2027</em></a>
+  <div id="top-progress"></div>
+</header>
+<nav id="tabs" class="tabs" aria-label="Sections"></nav>
+<main id="app" class="wrap"></main>
+<footer class="foot wrap">
+  <p>Your progress is saved in this browser only. Nothing is uploaded. Use <a href="#more">More → Export backup</a> to move it.</p>
+  <p>Memory verses: King James Version (public domain). Reading links open on BibleGateway.com.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="confetti" aria-hidden="true"></div>
+<noscript><p class="wrap">This page needs JavaScript to track your reading.</p></noscript>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
