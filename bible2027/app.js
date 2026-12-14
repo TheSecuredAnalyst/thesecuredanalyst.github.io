@@ -62,7 +62,7 @@ const nice = (s, opt) => parse(s).toLocaleDateString(undefined, Object.assign({ 
 
 /* ── State ──────────────────────────────────────────── */
 const blank = () => ({ name: '', version: 'KJV', main: null, quests: {}, activity: {}, journal: {},
-  quiz: { answered: 0, correct: 0, sessions: 0, perfect: 0, best: 0 }, memory: {}, created: today() });
+  quiz: { answered: 0, correct: 0, sessions: 0, perfect: 0, best: 0, deepPerfect: 0, deepCorrect: 0 }, memory: {}, created: today() });
 let S = load();
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) return sanitize(JSON.parse(raw)) || blank(); } catch (e) { /* fall through */ }
@@ -178,6 +178,7 @@ function groups(list) { // consecutive chapters of the same book → [{b, from, 
 const gLabel = g => { const n = BOOKS[g.b][0]; return BOOKS[g.b][1] === 1 ? n : g.from === g.to ? `${n} ${g.from}` : `${n} ${g.from}–${g.to}`; };
 const gSearch = g => { const n = BOOKS[g.b][0]; return BOOKS[g.b][1] === 1 ? n : g.from === g.to ? `${n} ${g.from}` : `${n} ${g.from}-${g.to}`; };
 const label = list => groups(list).map(gLabel).join(' · ');
+const refSearch = r => r.replace(/\s*\(.*?\)/g, '').replace(/\s*·\s*/g, '; ');
 const bgUrl = search => `https://www.biblegateway.com/passage/?search=${encodeURIComponent(search)}&version=${encodeURIComponent(S.version)}`;
 const minutes = list => Math.max(1, Math.round(list.reduce((s, c) => s + CH[c].w, 0) / VPM));
 const fmtMin = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${pad(m % 60)} min`;
@@ -217,6 +218,8 @@ const BADGES = [
   { id: 'quiz10', icon: '❓', name: 'Curious', desc: 'Answer 10 quiz questions correctly', test: () => S.quiz.correct >= 10 },
   { id: 'quiz100', icon: '🧠', name: 'Scholar', desc: 'Answer 100 quiz questions correctly', test: () => S.quiz.correct >= 100 },
   { id: 'quizp', icon: '🎯', name: 'Perfect Ten', desc: 'Score 10/10 in a quiz round', test: () => S.quiz.perfect >= 1 },
+  { id: 'deep50', icon: '🔬', name: 'Close Reader', desc: 'Answer 50 deep-study questions correctly', test: () => S.quiz.deepCorrect >= 50 },
+  { id: 'deepp', icon: '🏺', name: 'Berean', desc: 'Score 10/10 in a deep-study round (Acts 17:11)', test: () => S.quiz.deepPerfect >= 1 },
   { id: 'm1', icon: '💎', name: 'Hidden in My Heart', desc: 'Memorise your first verse', test: () => mastered() >= 1 },
   { id: 'm12', icon: '💍', name: 'Twelve Stones', desc: 'Memorise 12 verses', test: () => mastered() >= 12 },
   { id: 'm52', icon: '👑', name: 'Word Keeper', desc: 'Memorise all 52 verses of 2027', test: () => mastered() >= 52 },
@@ -450,6 +453,11 @@ function startQuiz(mode, book) {
   if (mode === 'book') pool = QUIZ.filter(q => q.b === book);
   if (mode === 'ot') pool = QUIZ.filter(q => q.b && bookIdx(q.b) < bookIdx('Matthew'));
   if (mode === 'nt') pool = QUIZ.filter(q => q.b && bookIdx(q.b) >= bookIdx('Matthew'));
+  if (mode === 'deep') pool = QUIZ.filter(q => q.deep);
+  if (mode === 'deepread') { const rb = readBooks(); pool = QUIZ.filter(q => q.deep && rb.has(q.b)); }
+  if (mode === 'who') pool = QUIZ.filter(q => q.kind === 'who');
+  if (mode === 'link') pool = QUIZ.filter(q => q.kind === 'link');
+  if (!pool.length) { toast('Read a few chapters first to unlock this round.'); return; }
   const qs = shuffle(pool).slice(0, 10).map(q => ({ ...q, opts: shuffle(q.o), pick: null }));
   Q = { mode, qs, i: 0, score: 0 };
   render();
@@ -458,6 +466,7 @@ function vQuiz() {
   const wrap = h('div');
   if (!Q) {
     const rb = readBooks(); const readable = QUIZ.filter(q => !q.b || rb.has(q.b)).length;
+    const deepN = QUIZ.filter(q => q.deep).length, deepRead = QUIZ.filter(q => q.deep && rb.has(q.b)).length;
     const bookSel = h('select', null, [...new Set(QUIZ.filter(q => q.b).map(q => q.b))].map(b => h('option', { value: b }, `${b} (${QUIZ.filter(q => q.b === b).length})`)));
     wrap.append(card('hero slim', h('div', { class: 'eyebrow' }, 'Bible quiz'), h('h1', null, 'How well do you know it?'),
       h('p', { class: 'lead' }, `${QUIZ.length} questions, 10 per round, each with its Bible reference so you can check the answer yourself. The "What I've read" round only asks about books you have started.`)),
@@ -466,6 +475,10 @@ function vQuiz() {
         h('div', { class: 'qm' }, h('h3', null, '🎲 Whole Bible'), h('p', null, 'Random mix from Genesis to Revelation'), btn('Start round', () => startQuiz('all'), 'primary')),
         h('div', { class: 'qm' }, h('h3', null, '📜 Old Testament'), h('p', null, 'Patriarchs, kings and prophets'), btn('Start round', () => startQuiz('ot'))),
         h('div', { class: 'qm' }, h('h3', null, '✝️ New Testament'), h('p', null, 'Gospels, Acts and the letters'), btn('Start round', () => startQuiz('nt'))),
+        h('div', { class: 'qm deep' }, h('h3', null, '🔬 Deep study'), h('p', null, `${deepN} detail questions: names, numbers, places and exact wording. Only careful readers pass.`), btn('Start round', () => startQuiz('deep'), 'primary')),
+        h('div', { class: 'qm deep' }, h('h3', null, '📖🔬 Deep: what I\'ve read'), h('p', null, deepRead ? `${deepRead} deep questions on books you have started` : 'Start reading to unlock deep questions on your books'), btn('Start round', () => startQuiz('deepread'), 'primary')),
+        h('div', { class: 'qm deep' }, h('h3', null, '🗣️ Who said it?'), h('p', null, `${QUIZ.filter(q => q.kind === 'who').length} famous lines. Name the speaker.`), btn('Start round', () => startQuiz('who'))),
+        h('div', { class: 'qm deep' }, h('h3', null, '🔗 Old in the New'), h('p', null, 'Where does the New Testament quote or point back to the Old?'), btn('Start round', () => startQuiz('link'))),
         h('div', { class: 'qm' }, h('h3', null, '🔎 One book'), bookSel, btn('Start round', () => startQuiz('book', bookSel.value)))),
       card('', h('h3', null, 'Your quiz record'), h('div', { class: 'stats' },
         h('div', { class: 'stat' }, h('b', null, S.quiz.sessions), h('span', null, 'rounds')),
@@ -481,12 +494,12 @@ function vQuiz() {
       h('div', { class: 'row center' }, btn('Play again', () => startQuiz(Q.mode, Q.qs[0]?.b), 'primary'), btn('Back to quizzes', () => { Q = null; render(); }))),
       card('', h('h3', null, 'Review'), Q.qs.map(q => h('div', { class: 'review ' + (q.pick === q.o[0] ? 'right' : 'wrong') },
         h('div', null, q.q), h('div', { class: 'small' }, q.pick === q.o[0] ? '✓ ' : `✗ You said "${q.pick}". `, `Answer: ${q.o[0]} · `,
-          h('a', { href: bgUrl(q.r.replace(/\s*\(.*\)$/, '')), target: '_blank', rel: 'noopener noreferrer' }, q.r + ' ↗'))))));
+          h('a', { href: bgUrl(refSearch(q.r)), target: '_blank', rel: 'noopener noreferrer' }, q.r + ' ↗'))))));
     return wrap;
   }
   const q = Q.qs[Q.i], answered = q.pick != null;
   wrap.append(card('quiz',
-    h('div', { class: 'q-top' }, h('span', { class: 'eyebrow' }, `Question ${Q.i + 1} of ${Q.qs.length}${q.b ? ' · ' + q.b : ''}`), h('span', { class: 'pill' }, `Score ${Q.score}`)),
+    h('div', { class: 'q-top' }, h('span', { class: 'eyebrow' }, `Question ${Q.i + 1} of ${Q.qs.length}${q.b ? ' · ' + q.b : ''}${q.deep ? ' · 🔬 ' + ({ who: 'Who said it?', link: 'Old in the New', meaning: 'Meaning' }[q.kind] || 'Deep study') : ''}`), h('span', { class: 'row tight' }, h('span', { class: 'pill' }, `Score ${Q.score}`), btn('Quit', () => { Q = null; render(); }, 'tiny ghost'))),
     bar(Q.i / Q.qs.length),
     h('h2', { class: 'q-text' }, q.q),
     h('div', { class: 'answers' }, q.opts.map(o => h('button', {
@@ -494,13 +507,13 @@ function vQuiz() {
       class: 'ans' + (answered && o === q.o[0] ? ' right' : '') + (answered && o === q.pick && o !== q.o[0] ? ' wrong' : ''),
       onclick: () => {
         q.pick = o; const ok = o === q.o[0]; if (ok) Q.score++;
-        S.quiz.answered++; if (ok) S.quiz.correct++;
-        if (Q.i === Q.qs.length - 1) { S.quiz.sessions++; S.quiz.best = Math.max(S.quiz.best, Q.score); if (Q.score === Q.qs.length && Q.qs.length >= 10) S.quiz.perfect++; }
+        S.quiz.answered++; if (ok) S.quiz.correct++; if (ok && q.deep) S.quiz.deepCorrect++;
+        if (Q.i === Q.qs.length - 1) { S.quiz.sessions++; S.quiz.best = Math.max(S.quiz.best, Q.score); if (Q.score === Q.qs.length && Q.qs.length >= 10) { S.quiz.perfect++; if (Q.qs.every(x => x.deep)) S.quiz.deepPerfect++; } }
         save(); checkBadges(); render();
       },
     }, o))),
     answered ? h('div', { class: 'q-foot' },
-      h('span', null, q.pick === q.o[0] ? '✓ Correct! ' : '✗ Not quite. ', h('a', { href: bgUrl(q.r.replace(/\s*\(.*\)$/, '')), target: '_blank', rel: 'noopener noreferrer' }, 'Read ' + q.r + ' ↗')),
+      h('span', null, q.pick === q.o[0] ? '✓ Correct! ' : '✗ Not quite. ', h('a', { href: bgUrl(refSearch(q.r)), target: '_blank', rel: 'noopener noreferrer' }, 'Read ' + q.r + ' ↗')),
       btn(Q.i === Q.qs.length - 1 ? 'See results' : 'Next →', () => { Q.i++; render(); }, 'primary')) : null));
   return wrap;
 }

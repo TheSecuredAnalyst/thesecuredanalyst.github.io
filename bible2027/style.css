@@ -46,6 +46,7 @@ main { padding-top: 18px !important; padding-bottom: 30px !important; }
 .center { text-align: center; }
 .section-h { font-family: var(--serif); color: #fff; margin: 28px 0 12px; font-size: 1.6rem; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.row.tight { margin-top: 0; gap: 6px; flex-wrap: nowrap; }
 .row.center { justify-content: center; }
 .row.between { justify-content: space-between; }
 
@@ -169,6 +170,7 @@ input[type=range] { accent-color: var(--gold); width: 160px; vertical-align: mid
 /* Quiz */
 .quiz-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .qm { background: var(--paper); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.qm.deep { border-top: 4px solid var(--purple); }
 .qm p { font-size: .88rem; color: var(--muted); flex: 1; }
 .q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .q-text { margin: 14px 0 !important; font-size: 1.5rem !important; }
