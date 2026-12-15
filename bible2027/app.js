@@ -680,7 +680,7 @@ function emailCard(compact) {
   return card('mail' + (compact ? ' compact' : ''),
     h('div', { class: 'eyebrow' }, '📬 Daily email'),
     h('h2', null, S.mail === 'sent' ? 'Waiting for your confirmation' : 'Get each day\'s reading by email'),
-    h('p', { class: 'muted small' }, S.mail === 'sent' ? 'Open the link we emailed you. Lost it? Sign up again below and we will resend it.' : 'Every morning at 5:30 (Lagos time): your passages with links, how long they take, and the memory verse of the week.'),
+    h('p', { class: 'muted small' }, S.mail === 'sent' ? 'Open the link we emailed you. Lost it? Sign up again below and we will resend it.' : 'Every morning at 7:00 am (Lagos time): your passages with links, how long they take, and the memory verse of the week.'),
     form);
 }
 function vEmailLink(act, token) {
@@ -690,7 +690,7 @@ function vEmailLink(act, token) {
   const set = (t, p) => { box.querySelector('h1').textContent = t; box.append(h('p', { class: 'lead' }, p), h('a', { class: 'btn primary', href: '#today' }, 'Go to my reading')); };
   rpc(act === 'confirm' ? 'b27_confirm' : 'b27_unsubscribe', { p_token: token }).then(r => {
     if (act === 'unsub') { S.mail = ''; save(); set('You are unsubscribed', 'Your email address has been deleted from the list. Your reading progress on this device is unchanged. God bless your reading!'); return; }
-    if (r === 'ok' || r === 'already') { S.mail = 'active'; save(); set('You\'re subscribed! 🎉', 'Your daily reading will arrive each morning at 5:30 (Lagos time), starting on your Day 1. Every email has a one-click unsubscribe link.'); }
+    if (r === 'ok' || r === 'already') { S.mail = 'active'; save(); set('You\'re subscribed! 🎉', 'Your daily reading will arrive each morning at 7:00 am (Lagos time), starting on your Day 1. Every email has a one-click unsubscribe link.'); }
     else if (r === 'expired') set('That link has expired', 'Please sign up again from the Today page.');
     else set('Link not found', 'It may already have been used to unsubscribe, or it was copied incompletely.');
   }).catch(() => set('Could not reach the server', 'Please check your connection and open the link again.'));

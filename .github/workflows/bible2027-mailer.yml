@@ -1,16 +1,16 @@
 name: Bible 2027 Mailer
 
-# Sends Bible 2027 confirmation emails and the 5:30am (Lagos) daily reading.
+# Sends Bible 2027 confirmation emails and the 7am (Lagos) daily reading.
 # Off until the repository variable B27_MAILER_ENABLED is set to "true".
 #
 # GitHub's schedule often starts late, so for on-time mail point cron-job.org
-# at workflow_dispatch (job=daily at 5:30am Lagos; job=confirmations every
+# at workflow_dispatch (job=daily at 7am Lagos; job=confirmations every
 # 5-10 minutes). Double runs are harmless: each subscriber is marked as sent.
 on:
   schedule:
     - cron: '*/15 * * * *'   # confirmations (fallback)
-    - cron: '30 4 * * *'     # 5:30am Lagos: daily reading (fallback)
-    - cron: '15 5 * * *'     # 6:15am Lagos: backup daily run
+    - cron: '0 6 * * *'      # 7:00am Lagos: daily reading (fallback)
+    - cron: '45 6 * * *'     # 7:45am Lagos: backup daily run
   workflow_dispatch:
     inputs:
       job:

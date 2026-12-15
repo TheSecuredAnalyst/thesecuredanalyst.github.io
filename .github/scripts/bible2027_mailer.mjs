@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Bible 2027 mailer: confirmation emails and the 5:30am daily reading.
+ * Bible 2027 mailer: confirmation emails and the 7am daily reading.
  * Run by .github/workflows/bible2027-mailer.yml. Node 20+, no dependencies.
  *
  *   JOB                    confirmations | daily   (daily also sends pending confirmations)

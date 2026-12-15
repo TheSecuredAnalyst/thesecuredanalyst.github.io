@@ -17,7 +17,7 @@ How it fits together:
 - **Supabase**: the table `b27_subscribers`, with row-level security on and no
   public access.
 - **GitHub Actions** (`.github/workflows/bible2027-mailer.yml`): sends
-  confirmation emails and the 5:30am Lagos reading through Brevo's API.
+  confirmation emails and the 7am Lagos reading through Brevo's API.
 
 ## 1. Supabase (database)
 
@@ -77,7 +77,7 @@ add two cron-job.org jobs that call the workflow:
     repository only, with *Actions: read and write*.
   - `Accept: application/vnd.github+json`
 - **Body for the daily job:** `{"ref":"main","inputs":{"job":"daily"}}`.
-  Schedule it for 05:30 Africa/Lagos.
+  Schedule it for 07:00 Africa/Lagos.
 - **Body for the confirmations job:** `{"ref":"main","inputs":{"job":"confirmations"}}`.
   Schedule it every 5 minutes.
 
