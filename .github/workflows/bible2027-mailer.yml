@@ -1,0 +1,55 @@
+name: Bible 2027 Mailer
+
+# Sends Bible 2027 confirmation emails and the 5:30am (Lagos) daily reading.
+# Off until the repository variable B27_MAILER_ENABLED is set to "true".
+#
+# GitHub's schedule often starts late, so for on-time mail point cron-job.org
+# at workflow_dispatch (job=daily at 5:30am Lagos; job=confirmations every
+# 5-10 minutes). Double runs are harmless: each subscriber is marked as sent.
+on:
+  schedule:
+    - cron: '*/15 * * * *'   # confirmations (fallback)
+    - cron: '30 4 * * *'     # 5:30am Lagos: daily reading (fallback)
+    - cron: '15 5 * * *'     # 6:15am Lagos: backup daily run
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'What to send'
+        type: choice
+        default: confirmations
+        options: [confirmations, daily]
+      dry_run:
+        description: 'Preview only: send nothing, change nothing'
+        type: boolean
+        default: false
+
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Bible 2027 {0}{1}', inputs.job, inputs.dry_run && ' (dry run)' || '') || github.event.schedule == '*/15 * * * *' && 'Bible 2027 confirmations' || 'Bible 2027 daily' }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bible2027-mailer
+  cancel-in-progress: false
+
+jobs:
+  send:
+    if: vars.B27_MAILER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Send
+        env:
+          JOB: ${{ github.event_name == 'workflow_dispatch' && inputs.job || (github.event.schedule == '*/15 * * * *' && 'confirmations' || 'daily') }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+          SUPABASE_URL: ${{ secrets.B27_SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.B27_SUPABASE_SERVICE_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          MAIL_FROM: ${{ vars.B27_MAIL_FROM }}
+          MAIL_FROM_NAME: ${{ vars.B27_MAIL_FROM_NAME }}
+          MAIL_REPLY_TO: ${{ vars.B27_MAIL_REPLY_TO }}
+        run: node .github/scripts/bible2027_mailer.mjs

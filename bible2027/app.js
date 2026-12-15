@@ -1,31 +1,12 @@
 'use strict';
 /* Bible 2027 — reading challenges, quiz and memory helper.
-   Everything is stored in this browser (localStorage). Nothing is sent anywhere.
+   Reading progress is stored in this browser (localStorage) only. The optional daily-email
+   sign-up sends email, first name and chosen pace to Supabase (see supabase.sql).
    All rendering builds DOM nodes with textContent; no innerHTML with data. */
 
 const KEY = 'bible2027.v1';
-const SITE = 'https://thesecuredanalyst.github.io/bible2027/';
-const YEAR_START = '2027-01-01';
-const DAY_MS = 86400000;
-const VPM = 7; // verses per minute, rough reading pace
 const VERSIONS = ['KJV', 'NKJV', 'NIV', 'ESV', 'NLT', 'AMP', 'MSG'];
 
-/* ── Chapters ───────────────────────────────────────── */
-const CH = []; // {b, c, w}
-const BOOK_START = [];
-BOOKS.forEach(([name, chs, verses], b) => {
-  BOOK_START[b] = CH.length;
-  for (let c = 1; c <= chs; c++) {
-    let w = verses / chs;
-    if (name === 'Psalms') w = c === 119 ? 176 : c === 117 ? 2 : (verses - 178) / 148;
-    CH.push({ b, c, w });
-  }
-});
-const TOTAL_CH = CH.length;
-const OT_END = BOOK_START[BOOKS.findIndex(b => b[0] === 'Matthew')];
-const bookIdx = name => BOOKS.findIndex(b => b[0] === name);
-const range = (a, z) => Array.from({ length: z - a }, (_, i) => a + i);
-const bookChapters = b => range(BOOK_START[b], BOOK_START[b] + BOOKS[b][1]);
 
 /* ── DOM helper ─────────────────────────────────────── */
 function h(tag, attrs, ...kids) {
@@ -46,12 +27,6 @@ function h(tag, attrs, ...kids) {
 const $ = s => document.querySelector(s);
 
 /* ── Dates (calendar days, UTC maths to avoid DST drift) ── */
-const pad = n => String(n).padStart(2, '0');
-const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
-const iso = d => d.toISOString().slice(0, 10);
-const addDays = (s, n) => iso(new Date(parse(s).getTime() + n * DAY_MS));
-const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / DAY_MS);
-const isISO = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(parse(s));
 function today() {
   const o = new URLSearchParams(location.search).get('today'); // for testing a future date
   if (isISO(o)) return o;
@@ -62,7 +37,7 @@ const nice = (s, opt) => parse(s).toLocaleDateString(undefined, Object.assign({ 
 
 /* ── State ──────────────────────────────────────────── */
 const blank = () => ({ name: '', version: 'KJV', main: null, quests: {}, activity: {}, journal: {},
-  quiz: { answered: 0, correct: 0, sessions: 0, perfect: 0, best: 0, deepPerfect: 0, deepCorrect: 0 }, memory: {}, created: today() });
+  quiz: { answered: 0, correct: 0, sessions: 0, perfect: 0, best: 0, deepPerfect: 0, deepCorrect: 0 }, memory: {}, mail: '', created: today() });
 let S = load();
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) return sanitize(JSON.parse(raw)) || blank(); } catch (e) { /* fall through */ }
@@ -94,40 +69,10 @@ function sanitize(o) {
     if (VERSES.some(v => v[0] === ref) && m && typeof m === 'object') out.memory[ref] = { mastered: m.mastered === true, best: int(m.best, 0, 100) ?? 0, date: isISO(m.date) ? m.date : null };
   }
   if (isISO(o.created)) out.created = o.created;
+  if (['', 'sent', 'active'].includes(o.mail)) out.mail = o.mail;
   return out;
 }
 
-/* ── Plan engine ───────────────────────────────────── */
-/* Split an ordered list of chapters into n days of roughly equal reading (by verse weight). */
-function split(list, n) {
-  const days = Array.from({ length: n }, () => []);
-  const W = list.reduce((s, c) => s + CH[c].w, 0);
-  let cum = 0;
-  for (const c of list) {
-    const mid = cum + CH[c].w / 2;
-    days[Math.min(n - 1, Math.floor(mid / W * n))].push(c);
-    cum += CH[c].w;
-  }
-  // No empty days when there are enough chapters: borrow from a neighbour.
-  if (list.length >= n) for (let guard = 0; guard < n * 4; guard++) {
-    const e = days.findIndex(d => d.length === 0);
-    if (e < 0) break;
-    let l = e - 1; while (l >= 0 && days[l].length < 2) l--;
-    let r = e + 1; while (r < n && days[r].length < 2) r++;
-    if (l >= 0 && (r >= n || e - l <= r - e)) for (let k = l; k < e; k++) days[k + 1].unshift(days[k].pop());
-    else if (r < n) for (let k = r; k > e; k--) days[k - 1].push(days[k].shift());
-    else break;
-  }
-  return days;
-}
-function buildSchedule(order, n) {
-  const all = range(0, TOTAL_CH);
-  if (order === 'parallel') {
-    const ot = split(all.slice(0, OT_END), n), nt = split(all.slice(OT_END), n);
-    return ot.map((d, i) => d.concat(nt[i]));
-  }
-  return split(all, n);
-}
 function newMain(tierId, order, start) {
   const t = TIERS.find(x => x.id === tierId);
   return { id: 'main', title: t.name, tier: t.id, order, start, days: t.days, schedule: buildSchedule(order, t.days), read: [], finished: null };
@@ -166,22 +111,7 @@ function setRead(p, chapters, on) {
   save(); checkBadges();
 }
 
-/* ── Labels & links ─────────────────────────────────── */
-function groups(list) { // consecutive chapters of the same book → [{b, from, to}]
-  const out = [];
-  for (const c of [...list].sort((a, b) => a - b)) {
-    const { b, c: n } = CH[c]; const last = out[out.length - 1];
-    if (last && last.b === b && last.to === n - 1) last.to = n; else out.push({ b, from: n, to: n });
-  }
-  return out;
-}
-const gLabel = g => { const n = BOOKS[g.b][0]; return BOOKS[g.b][1] === 1 ? n : g.from === g.to ? `${n} ${g.from}` : `${n} ${g.from}–${g.to}`; };
-const gSearch = g => { const n = BOOKS[g.b][0]; return BOOKS[g.b][1] === 1 ? n : g.from === g.to ? `${n} ${g.from}` : `${n} ${g.from}-${g.to}`; };
-const label = list => groups(list).map(gLabel).join(' · ');
-const refSearch = r => r.replace(/\s*\(.*?\)/g, '').replace(/\s*·\s*/g, '; ');
 const bgUrl = search => `https://www.biblegateway.com/passage/?search=${encodeURIComponent(search)}&version=${encodeURIComponent(S.version)}`;
-const minutes = list => Math.max(1, Math.round(list.reduce((s, c) => s + CH[c].w, 0) / VPM));
-const fmtMin = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${pad(m % 60)} min`;
 
 /* ── Streaks & badges ───────────────────────────────── */
 function streak() {
@@ -256,6 +186,8 @@ function nav() {
 function route() { const [tab, arg] = (location.hash.slice(1) || 'today').split('/'); return { tab: TABS.some(t => t[0] === tab) ? tab : 'today', arg }; }
 function render(top) {
   nav();
+  const [act, token] = location.hash.slice(1).split('/');
+  if (act === 'confirm' || act === 'unsub') { $('#app').replaceChildren(vEmailLink(act, token)); window.scrollTo(0, 0); return; }
   const { tab, arg } = route();
   const view = { today: vToday, plan: vPlan, challenges: vChallenges, quiz: vQuiz, memorize: vMemorize, badges: vBadges, more: vMore }[tab];
   $('#app').replaceChildren(view(arg));
@@ -324,6 +256,7 @@ function vToday() {
     wrap.append(readingCard(q, clampDay(q), { eyebrow: `Side quest · ${q.title} · Day ${clampDay(q) + 1} of ${q.days}` }));
   }
   wrap.append(verseMini(), journalCard(t));
+  if (mailOn() && S.mail !== 'active') wrap.append(emailCard(true));
   return wrap;
 }
 function hero() {
@@ -383,7 +316,7 @@ function statsRow(p) {
       stat(`🔥 ${streak()}`, 'day streak')));
 }
 function verseMini() {
-  const w = weekIdx(), [ref, theme, text] = VERSES[w];
+  const w = weekIdx(today()), [ref, theme, text] = VERSES[w];
   return card('verse-mini',
     h('div', { class: 'eyebrow' }, `Memory verse · week ${w + 1} · ${theme}`),
     h('blockquote', null, text), h('cite', null, ref + ' (KJV)'),
@@ -519,7 +452,7 @@ function vQuiz() {
 }
 
 /* ── Memorise ───────────────────────────────────────── */
-function weekIdx() { return Math.max(0, Math.min(51, Math.floor(diffDays(YEAR_START, today()) / 7))); }
+
 const words = t => t.split(/\s+/).filter(Boolean);
 const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, '').replace(/'/g, '');
 function score(target, typed) { // word-level LCS, as a percentage of the target
@@ -534,7 +467,7 @@ function score(target, typed) { // word-level LCS, as a percentage of the target
 }
 let memMode = 'read', hidePct = 30, seed = 1;
 function vMemorize(arg) {
-  const wrap = h('div'), cw = weekIdx();
+  const wrap = h('div'), cw = weekIdx(today());
   const idx = arg != null && /^\d+$/.test(arg) ? Math.min(51, +arg) : cw;
   const [ref, theme, text] = VERSES[idx];
   const m = S.memory[ref] || { mastered: false, best: 0, date: null };
@@ -622,6 +555,7 @@ function vMore() {
   verSel.value = S.version;
   const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'hidden', onchange: importFile });
   return h('div', null,
+    mailOn() ? emailCard(false) : null,
     card('', h('h2', null, 'Settings'), h('div', { class: 'form-row' }, h('label', null, 'Name', nameIn), h('label', null, 'Translation for reading links', verSel)),
       h('p', { class: 'muted small' }, 'Passages open on BibleGateway.com. Memory verses use the King James Version (public domain).')),
     card('', h('h2', null, 'Invite others'), h('p', null, 'The challenge is better together. Share your progress with your family, cell group or church WhatsApp group.'),
@@ -693,6 +627,69 @@ function tips() {
     ['📚', 'Use one Bible', 'Read from one physical Bible all year and underline as you go. It becomes a record of the year God spoke to you.'],
   ];
   return card('', h('h2', null, 'How to actually read it and know it'), h('div', { class: 'tips' }, T.map(([i, t, d]) => h('div', { class: 'tip' }, h('div', { class: 'tip-ic' }, i), h('b', null, t), h('p', null, d)))));
+}
+
+/* ── Email sign-up (Supabase, double opt-in) ──────── */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function mailOn() {
+  return typeof B27_SUPABASE_URL === 'string' && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(B27_SUPABASE_URL) && typeof B27_SUPABASE_KEY === 'string' && B27_SUPABASE_KEY.length > 20;
+}
+async function rpc(fn, args) {
+  const headers = { 'Content-Type': 'application/json', apikey: B27_SUPABASE_KEY };
+  if (!B27_SUPABASE_KEY.startsWith('sb_')) headers.Authorization = `Bearer ${B27_SUPABASE_KEY}`; // legacy anon JWT
+  const r = await fetch(`${B27_SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers, body: JSON.stringify(args), credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function emailCard(compact) {
+  const p = S.main;
+  const email = h('input', { type: 'email', required: true, maxlength: 254, autocomplete: 'email', placeholder: 'you@example.com' });
+  const name = h('input', { type: 'text', maxlength: 40, autocomplete: 'given-name', value: S.name, placeholder: 'First name (optional)' });
+  const tier = h('select', null, TIERS.map(t => h('option', { value: t.id }, `${t.name}: ${t.days} days`)));
+  tier.value = p?.tier || 'ninety';
+  const order = h('select', null, h('option', { value: 'canonical' }, 'Genesis → Revelation'), h('option', { value: 'parallel' }, 'Old + New every day'));
+  order.value = p?.order || 'canonical';
+  const start = h('input', { type: 'date', value: p?.start || (today() < YEAR_START ? YEAR_START : today()), min: '2026-12-01', max: '2027-12-31' });
+  const trap = h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', class: 'hp', 'aria-hidden': 'true' }); // bots fill this
+  const consent = h('input', { type: 'checkbox', required: true });
+  const msg = h('p', { class: 'small', role: 'status' });
+  const go = h('button', { type: 'submit', class: 'btn primary' }, 'Send me the daily reading');
+  const form = h('form', { class: 'mailform', novalidate: true, onsubmit: async e => {
+    e.preventDefault();
+    const em = email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || em.length > 254) { msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+    if (!consent.checked) { msg.textContent = 'Please tick the box to agree to receive the emails.'; return; }
+    if (!isISO(start.value)) { msg.textContent = 'Please choose a start date.'; return; }
+    go.disabled = true; msg.textContent = 'Sending…';
+    try {
+      const res = trap.value ? 'ok' : await rpc('b27_subscribe', { p_email: em, p_first_name: name.value.trim().slice(0, 40), p_tier: tier.value, p_order: order.value, p_start: start.value, p_version: S.version });
+      if (res === 'ok') { S.mail = 'sent'; save(); form.replaceChildren(h('p', { class: 'ok-msg' }, `📬 Almost done! We're sending a confirmation link to ${em}. Open it within 14 days to start your daily reading emails. It can take up to 15 minutes; check Spam or Promotions too.`)); return; }
+      msg.textContent = res === 'busy' ? 'Lots of people are signing up right now. Please try again in an hour.' : 'Something in the form was not accepted. Please check it and try again.';
+    } catch (err) { msg.textContent = 'Could not reach the sign-up service. Check your connection and try again.'; }
+    go.disabled = false;
+  } },
+    h('label', null, 'Email', email), h('label', null, 'First name', name),
+    h('label', null, 'Pace', tier), h('label', null, 'Order', order), h('label', null, 'Day 1', start), trap,
+    h('label', { class: 'consent' }, consent, h('span', null, 'Yes, email me each morning with my reading. I can unsubscribe with one click in any email. My email is used only for this and deleted when I unsubscribe.')),
+    h('div', { class: 'row' }, go), msg);
+  return card('mail' + (compact ? ' compact' : ''),
+    h('div', { class: 'eyebrow' }, '📬 Daily email'),
+    h('h2', null, S.mail === 'sent' ? 'Waiting for your confirmation' : 'Get each day\'s reading by email'),
+    h('p', { class: 'muted small' }, S.mail === 'sent' ? 'Open the link we emailed you. Lost it? Sign up again below and we will resend it.' : 'Every morning at 5:30 (Lagos time): your passages with links, how long they take, and the memory verse of the week.'),
+    form);
+}
+function vEmailLink(act, token) {
+  const box = card('hero slim center', h('div', { class: 'eyebrow' }, '📬 Daily email'), h('h1', null, 'One moment…'));
+  if (!mailOn() || !UUID.test(token || '')) { box.querySelector('h1').textContent = 'This link is not valid.'; return box; }
+  history.replaceState(null, '', location.pathname + location.search + '#today'); // keep the token out of history
+  const set = (t, p) => { box.querySelector('h1').textContent = t; box.append(h('p', { class: 'lead' }, p), h('a', { class: 'btn primary', href: '#today' }, 'Go to my reading')); };
+  rpc(act === 'confirm' ? 'b27_confirm' : 'b27_unsubscribe', { p_token: token }).then(r => {
+    if (act === 'unsub') { S.mail = ''; save(); set('You are unsubscribed', 'Your email address has been deleted from the list. Your reading progress on this device is unchanged. God bless your reading!'); return; }
+    if (r === 'ok' || r === 'already') { S.mail = 'active'; save(); set('You\'re subscribed! 🎉', 'Your daily reading will arrive each morning at 5:30 (Lagos time), starting on your Day 1. Every email has a one-click unsubscribe link.'); }
+    else if (r === 'expired') set('That link has expired', 'Please sign up again from the Today page.');
+    else set('Link not found', 'It may already have been used to unsubscribe, or it was copied incompletely.');
+  }).catch(() => set('Could not reach the server', 'Please check your connection and open the link again.'));
+  return box;
 }
 
 /* ── Boot ───────────────────────────────────────────── */

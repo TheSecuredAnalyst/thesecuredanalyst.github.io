@@ -220,3 +220,13 @@ input[type=range] { accent-color: var(--gold); width: 160px; vertical-align: mid
   .big-pct { font-size: 2.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+
+/* Email sign-up */
+.mail { border-left: 5px solid var(--green); }
+.mailform { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 8px; }
+.mailform input[type=email] { font: 1rem var(--sans); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; width: 100%; }
+.mailform .consent, .mailform .row, .mailform [role=status] { grid-column: 1 / -1; }
+.consent { flex-direction: row !important; align-items: flex-start; gap: 10px !important; font-weight: 500 !important; }
+.consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ok-msg { grid-column: 1 / -1; background: #ecfdf5; border-radius: 10px; padding: 12px 14px; color: var(--green-d); font-weight: 500; }
