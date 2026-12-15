@@ -37,7 +37,7 @@ const nice = (s, opt) => parse(s).toLocaleDateString(undefined, Object.assign({ 
 
 /* ── State ──────────────────────────────────────────── */
 const blank = () => ({ name: '', version: 'KJV', main: null, quests: {}, activity: {}, journal: {},
-  quiz: { answered: 0, correct: 0, sessions: 0, perfect: 0, best: 0, deepPerfect: 0, deepCorrect: 0 }, memory: {}, mail: '', created: today() });
+  quiz: { answered: 0, correct: 0, sessions: 0, perfect: 0, best: 0, deepPerfect: 0, deepCorrect: 0 }, memory: {}, mail: '', phone: false, created: today() });
 let S = load();
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) return sanitize(JSON.parse(raw)) || blank(); } catch (e) { /* fall through */ }
@@ -70,6 +70,7 @@ function sanitize(o) {
   }
   if (isISO(o.created)) out.created = o.created;
   if (['', 'sent', 'active'].includes(o.mail)) out.mail = o.mail;
+  out.phone = o.phone === true;
   return out;
 }
 
@@ -187,6 +188,7 @@ function route() { const [tab, arg] = (location.hash.slice(1) || 'today').split(
 function render(top) {
   nav();
   const [act, token] = location.hash.slice(1).split('/');
+  if (act === 'sync') { $('#app').replaceChildren(vSync(token)); window.scrollTo(0, 0); return; }
   if (act === 'confirm' || act === 'unsub') { $('#app').replaceChildren(vEmailLink(act, token)); window.scrollTo(0, 0); return; }
   const { tab, arg } = route();
   const view = { today: vToday, plan: vPlan, challenges: vChallenges, quiz: vQuiz, memorize: vMemorize, badges: vBadges, more: vMore }[tab];
@@ -256,6 +258,7 @@ function vToday() {
     wrap.append(readingCard(q, clampDay(q), { eyebrow: `Side quest · ${q.title} · Day ${clampDay(q) + 1} of ${q.days}` }));
   }
   wrap.append(verseMini(), journalCard(t));
+  if (!S.phone) wrap.append(phoneCard(true));
   if (mailOn() && S.mail !== 'active') wrap.append(emailCard(true));
   return wrap;
 }
@@ -564,7 +567,8 @@ function vMore() {
         navigator.share ? btn('Share…', () => navigator.share({ title: 'Bible 2027 Challenge', text: shareText(), url: SITE }).catch(() => {}), 'primary') : null,
         h('a', { class: 'btn primary', href: 'https://wa.me/?text=' + encodeURIComponent(shareText() + '\n' + SITE), target: '_blank', rel: 'noopener noreferrer' }, 'Share on WhatsApp'),
         btn('Copy text', () => navigator.clipboard?.writeText(shareText() + '\n' + SITE).then(() => toast('Copied!'), () => toast('Copy failed'))))),
-    card('', h('h2', null, 'Daily reminders'), h('p', null, 'Download your plan as a calendar file. Every day becomes an event listing its reading, with a 6:00 am reminder. It works with Google Calendar, Outlook and Apple Calendar.'),
+    phoneCard(false),
+    card('', h('h2', null, 'Calendar reminders'), h('p', null, 'Download your plan as a calendar file. Every day becomes an event listing its reading, with a 6:00 am reminder. It works with Google Calendar, Outlook and Apple Calendar.'),
       h('div', { class: 'row' },
         S.main ? btn(`Download ${S.main.title} plan (.ics)`, () => downloadICS(S.main), 'primary') : h('span', { class: 'muted' }, 'Choose a main challenge first.'),
         Object.values(S.quests).filter(q => !q.finished).map(q => btn(`${q.title} (.ics)`, () => downloadICS(q), 'ghost')))),
@@ -690,6 +694,95 @@ function vEmailLink(act, token) {
     else set('Link not found', 'It may already have been used to unsubscribe, or it was copied incompletely.');
   }).catch(() => set('Could not reach the server', 'Please check your connection and open the link again.'));
   return box;
+}
+
+/* ── Phone: copy the plan by QR code, morning reminders by ntfy ── */
+/* Sync link: #sync/1.<tier>.<c|p>.<YYYYMMDD>.<r|->.<read chapters>. Read chapters are ranges in base 36
+   (a-b_c), or, when that is longer, '~' + a base64url bitmap of all 1189 chapters. No personal data. */
+function syncPayload(p) {
+  const ids = [...p.read].sort((a, b) => a - b), parts = [];
+  for (let i = 0; i < ids.length; i++) {
+    let j = i; while (j + 1 < ids.length && ids[j + 1] === ids[j] + 1) j++;
+    parts.push(j > i ? `${ids[i].toString(36)}-${ids[j].toString(36)}` : ids[i].toString(36)); i = j;
+  }
+  const moved = JSON.stringify(p.schedule) !== JSON.stringify(buildSchedule(p.order, p.days));
+  let reads = parts.join('_');
+  if (reads.length > 200) {
+    const bytes = new Uint8Array(Math.ceil(TOTAL_CH / 8)); ids.forEach(c => { bytes[c >> 3] |= 128 >> (c & 7); });
+    reads = '~' + btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  return ['1', p.tier, p.order === 'parallel' ? 'p' : 'c', p.start.replace(/-/g, ''), moved ? 'r' : '-', reads].join('.');
+}
+function parseSync(s) {
+  const m = /^1\.([a-z]{2,20})\.([cp])\.(\d{4})(\d{2})(\d{2})\.([r-])\.([0-9a-z_-]{0,4000}|~[A-Za-z0-9_-]{199})$/.exec(s || '');
+  if (!m || !TIERS.some(t => t.id === m[1])) return null;
+  const start = `${m[3]}-${m[4]}-${m[5]}`;
+  if (!isISO(start) || iso(parse(start)) !== start || start < '2026-01-01' || start > '2028-12-31') return null;
+  const read = new Set();
+  if (m[7][0] === '~') {
+    let bin; try { bin = atob(m[7].slice(1).replace(/-/g, '+').replace(/_/g, '/') + '='); } catch (e) { return null; }
+    for (let c = 0; c < TOTAL_CH; c++) if (bin.charCodeAt(c >> 3) & (128 >> (c & 7))) read.add(c);
+    return { tier: m[1], order: m[2] === 'p' ? 'parallel' : 'canonical', start, moved: m[6] === 'r', read };
+  }
+  for (const part of m[7] ? m[7].split('_') : []) {
+    const [a, b = a, extra] = part.split('-');
+    if (extra !== undefined || !a || !b) return null;
+    const x = parseInt(a, 36), y = parseInt(b, 36);
+    if (!(x >= 0 && y >= x && y < TOTAL_CH)) return null;
+    for (let c = x; c <= y; c++) read.add(c);
+  }
+  return { tier: m[1], order: m[2] === 'p' ? 'parallel' : 'canonical', start, moved: m[6] === 'r', read };
+}
+const syncUrl = p => `${SITE}#sync/${syncPayload(p)}`;
+
+function vSync(payload) {
+  const d = parseSync(payload);
+  const box = card('hero slim center', h('div', { class: 'eyebrow' }, '📱 From your other device'));
+  if (!d) { box.append(h('h1', null, 'This link is not valid.'), h('p', { class: 'lead' }, 'Scan the QR code again, holding the phone steady.'), h('a', { class: 'btn primary', href: '#today' }, 'Go to my reading')); return box; }
+  const t = TIERS.find(x => x.id === d.tier);
+  const same = S.main && S.main.tier === d.tier && S.main.order === d.order && S.main.start === d.start;
+  box.append(h('h1', null, same ? 'Update this device?' : 'Copy this plan here?'),
+    h('p', { class: 'lead' }, `${t.name} · ${t.days} days · ${d.order === 'parallel' ? 'Old + New every day' : 'Genesis → Revelation'} · Day 1 on ${nice(d.start, { day: 'numeric', month: 'long', year: 'numeric' })} · ${d.read.size} chapters read`),
+    h('p', { class: 'muted' }, same ? 'Ticks from both devices are combined. Nothing is removed.'
+      : S.main ? `This replaces the main challenge on this device (${S.main.title}, ${S.main.read.length} chapters ticked). Side quests, quiz and memory progress stay.`
+      : 'Side quests, quiz and memory progress on this device are not affected.'),
+    h('div', { class: 'row center' },
+      btn(same ? 'Yes, update it' : 'Yes, copy it here', () => {
+        const p = same ? S.main : newMain(d.tier, d.order, d.start);
+        const rs = readSet(p); d.read.forEach(c => rs.add(c)); p.read = [...rs];
+        if (d.moved && !same && dayIndex(p) > 0) rebalance(p);
+        const total = planChapters(p).length;
+        p.finished = p.read.length >= total ? (p.finished || today()) : null;
+        S.main = p; save(); checkBadges();
+        history.replaceState(null, '', location.pathname + location.search + '#more');
+        toast('Plan copied to this device ✓'); render(true);
+      }, 'primary'),
+      h('a', { class: 'btn ghost', href: '#today' }, 'No thanks')));
+  return box;
+}
+
+const APPS = [['Google Play', 'https://play.google.com/store/apps/details?id=io.heckel.ntfy'], ['F-Droid', 'https://f-droid.org/en/packages/io.heckel.ntfy/'], ['App Store (iPhone)', 'https://apps.apple.com/us/app/ntfy/id1625396347']];
+function phoneCard(compact) {
+  const p = S.main;
+  const head = [h('div', { class: 'eyebrow' }, '📱 On your phone'), h('h2', null, 'Reading reminder on your phone')];
+  if (!p) return card('phone', ...head, h('p', { class: 'muted' }, 'Choose a main challenge first. Then you can copy it to your phone and get a 5:30 am reminder there.'));
+  const topic = ntfyTopic(p.tier, p.order, p.start);
+  const link = (text, href) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
+  const steps = topic ? h('ol', { class: 'steps' },
+    h('li', null, 'Install the free ', h('b', null, 'ntfy'), ' app: ', APPS.map(([n, u], i) => [i ? ' · ' : '', link(n, u)])),
+    h('li', null, 'Subscribe to your plan\'s reminders:',
+      h('div', { class: 'row' },
+        h('a', { class: 'btn primary', href: `ntfy://${NTFY_HOST}/${topic}?display=${encodeURIComponent('Bible 2027 · ' + p.title)}` }, 'Subscribe in ntfy (Android)'),
+        btn('Copy topic', () => navigator.clipboard?.writeText(topic).then(() => toast('Topic copied'), () => toast('Copy failed')))),
+      h('p', { class: 'small muted' }, 'iPhone, or if the button does nothing: open ntfy, tap +, and enter ', h('code', null, topic), '.')),
+    h('li', null, 'Every morning at 5:30 (Lagos time) the day\'s reading arrives. Tap it to open this page and tick it off.'))
+    : h('p', null, `Phone reminders go out for challenges whose Day 1 is the 1st of a month in 2027, so everyone on the same pace reads together. Yours starts on ${nice(p.start, { day: 'numeric', month: 'long', year: 'numeric' })}. To get them, choose a Day 1 on the 1st in `, h('a', { href: '#challenges' }, 'Challenges'), '.');
+  const side = h('div', { class: 'qrside' }, qrSvg(syncUrl(p), 'QR code: open this plan on your phone'),
+    h('p', { class: 'small muted' }, 'Scan with your phone camera to copy your plan and ticks to the phone, then follow the steps there. Scan again any time to bring the phone up to date.'));
+  return card('phone' + (compact ? ' compact' : ''), ...head,
+    h('div', { class: 'phone-grid' }, side, h('div', null, steps,
+      topic ? h('p', { class: 'small muted' }, 'No account and no email. These reminders are a public broadcast to everyone on the same plan, so anyone with the topic name can see them.') : null,
+      compact ? h('div', { class: 'row' }, btn('Done, hide this', () => { S.phone = true; save(); toast('Hidden. It is still under More.'); render(); }, 'ghost tiny')) : null)));
 }
 
 /* ── Boot ───────────────────────────────────────────── */

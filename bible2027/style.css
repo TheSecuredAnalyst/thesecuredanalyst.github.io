@@ -230,3 +230,12 @@ input[type=range] { accent-color: var(--gold); width: 160px; vertical-align: mid
 .consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .ok-msg { grid-column: 1 / -1; background: #ecfdf5; border-radius: 10px; padding: 12px 14px; color: var(--green-d); font-weight: 500; }
+
+/* Phone: QR sync + ntfy reminders */
+.phone { border-left: 5px solid var(--purple); }
+.phone-grid { display: grid; grid-template-columns: 230px 1fr; gap: 20px; align-items: start; margin-top: 8px; }
+.qrside { text-align: center; }
+.qr { width: 100%; max-width: 230px; height: auto; display: block; margin: 0 auto 6px; border-radius: 10px; border: 1px solid var(--line); }
+.steps { padding-left: 20px; display: grid; gap: 10px; }
+.steps code { font-family: var(--mono); background: var(--parchment); padding: 1px 6px; border-radius: 5px; word-break: break-all; }
+@media (max-width: 700px) { .phone-grid { grid-template-columns: 1fr; } .qrside { display: none; } }

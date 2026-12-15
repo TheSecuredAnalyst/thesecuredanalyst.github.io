@@ -82,3 +82,10 @@ const fmtMin = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${pad(m % 60)
 
 /* Week index (0–51) of the 2027 memory verse for a date. */
 const weekIdx = d => Math.max(0, Math.min(51, Math.floor(diffDays(YEAR_START, d) / 7)));
+
+/* ntfy phone reminders: one public topic per pace, order and start month. Only main
+   challenges whose Day 1 is the 1st of a month in 2027 have a topic (null otherwise). */
+const NTFY_HOST = 'ntfy.sh';
+const ntfyTopic = (tier, order, start) =>
+  TIERS.some(t => t.id === tier) && (order === 'canonical' || order === 'parallel') && /^2027-(0[1-9]|1[0-2])-01$/.test(start || '')
+    ? `bible2027-${tier}-${order === 'parallel' ? 'p' : 'c'}-${start.slice(5, 7)}` : null;
