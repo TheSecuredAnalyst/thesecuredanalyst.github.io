@@ -1,8 +1,8 @@
 # Bible 2027 daily email: setup
 
 > **Phone reminders (ntfy) need none of this setup.** `.github/workflows/bible2027-ntfy.yml` queues each
-> next-morning reading on public ntfy.sh topics (`bible2027-<pace>-<c|p>-<start month>`), and ntfy
-> delivers it at 5:30am Lagos. No accounts, keys or database. To pause it, set the repository variable
+> next-morning reading on public ntfy.sh topics (`bible2027-<pace>-<c|p>-<start month>-<7am|8am>`),
+> and ntfy delivers it at 7am or 8am Lagos, whichever topic the reader chose. No accounts, keys or database. To pause it, set the repository variable
 > `B27_NTFY_DISABLED` to `true`. Topics on ntfy.sh are open: anyone who knows a name can read it, and
 > could also post to it. If that is ever abused, an ntfy paid plan can reserve the topic names.
 

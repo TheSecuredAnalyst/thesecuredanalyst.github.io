@@ -1,7 +1,8 @@
 name: Bible 2027 phone reminders
 
-# Queues the next morning's reading on the public ntfy topics (one per pace, order
-# and start month). ntfy holds each message and delivers it at 5:30am Lagos time,
+# Queues the next morning's reading on the public ntfy topics (one per pace, order,
+# start month and reminder time). ntfy holds each message and delivers it at 7am or
+# 8am Lagos time,
 # so it does not matter when GitHub actually starts this job in the evening.
 # Runs twice for safety; the second run skips topics that already have the message.
 # No secrets needed. To pause it, set the repository variable B27_NTFY_DISABLED to "true".
@@ -13,6 +14,10 @@ on:
     inputs:
       target:
         description: 'Day to send for, YYYY-MM-DD (default: tomorrow in Lagos)'
+        required: false
+        default: ''
+      test_topic:
+        description: 'Test: send one reminder only, to this topic, in 10 minutes'
         required: false
         default: ''
       dry_run:
@@ -40,5 +45,6 @@ jobs:
       - name: Queue reminders
         env:
           B27_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || '' }}
+          TEST_TOPIC: ${{ github.event_name == 'workflow_dispatch' && inputs.test_topic || '' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
         run: node .github/scripts/bible2027_ntfy.mjs

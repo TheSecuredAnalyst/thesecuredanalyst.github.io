@@ -37,7 +37,7 @@ const nice = (s, opt) => parse(s).toLocaleDateString(undefined, Object.assign({ 
 
 /* ── State ──────────────────────────────────────────── */
 const blank = () => ({ name: '', version: 'KJV', main: null, quests: {}, activity: {}, journal: {},
-  quiz: { answered: 0, correct: 0, sessions: 0, perfect: 0, best: 0, deepPerfect: 0, deepCorrect: 0 }, memory: {}, mail: '', phone: false, created: today() });
+  quiz: { answered: 0, correct: 0, sessions: 0, perfect: 0, best: 0, deepPerfect: 0, deepCorrect: 0 }, memory: {}, mail: '', phone: false, ntfyHour: 7, created: today() });
 let S = load();
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) return sanitize(JSON.parse(raw)) || blank(); } catch (e) { /* fall through */ }
@@ -71,6 +71,7 @@ function sanitize(o) {
   if (isISO(o.created)) out.created = o.created;
   if (['', 'sent', 'active'].includes(o.mail)) out.mail = o.mail;
   out.phone = o.phone === true;
+  if (NTFY_HOURS.includes(o.ntfyHour)) out.ntfyHour = o.ntfyHour;
   return out;
 }
 
@@ -765,17 +766,20 @@ const APPS = [['Google Play', 'https://play.google.com/store/apps/details?id=io.
 function phoneCard(compact) {
   const p = S.main;
   const head = [h('div', { class: 'eyebrow' }, '📱 On your phone'), h('h2', null, 'Reading reminder on your phone')];
-  if (!p) return card('phone', ...head, h('p', { class: 'muted' }, 'Choose a main challenge first. Then you can copy it to your phone and get a 5:30 am reminder there.'));
-  const topic = ntfyTopic(p.tier, p.order, p.start);
+  if (!p) return card('phone', ...head, h('p', { class: 'muted' }, 'Choose a main challenge first. Then you can copy it to your phone and get a 7 am or 8 am reminder there.'));
+  const topic = ntfyTopic(p.tier, p.order, p.start, S.ntfyHour);
+  const hourSel = h('select', { onchange: e => { const v = +e.target.value; if (NTFY_HOURS.includes(v)) { S.ntfyHour = v; save(); render(); } } }, NTFY_HOURS.map(x => h('option', { value: x }, `${x}:00 am`)));
+  hourSel.value = String(S.ntfyHour);
   const link = (text, href) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   const steps = topic ? h('ol', { class: 'steps' },
     h('li', null, 'Install the free ', h('b', null, 'ntfy'), ' app: ', APPS.map(([n, u], i) => [i ? ' · ' : '', link(n, u)])),
+    h('li', null, h('label', { class: 'inline' }, 'Choose your reminder time: ', hourSel)),
     h('li', null, 'Subscribe to your plan\'s reminders:',
       h('div', { class: 'row' },
-        h('a', { class: 'btn primary', href: `ntfy://${NTFY_HOST}/${topic}?display=${encodeURIComponent('Bible 2027 · ' + p.title)}` }, 'Subscribe in ntfy (Android)'),
+        h('a', { class: 'btn primary', href: `ntfy://${NTFY_HOST}/${topic}?display=${encodeURIComponent('Bible 2027 · ' + p.title + ' · ' + S.ntfyHour + 'am')}` }, 'Subscribe in ntfy (Android)'),
         btn('Copy topic', () => navigator.clipboard?.writeText(topic).then(() => toast('Topic copied'), () => toast('Copy failed')))),
       h('p', { class: 'small muted' }, 'iPhone, or if the button does nothing: open ntfy, tap +, and enter ', h('code', null, topic), '.')),
-    h('li', null, 'Every morning at 5:30 (Lagos time) the day\'s reading arrives. Tap it to open this page and tick it off.'))
+    h('li', null, `Every morning at ${S.ntfyHour}:00 am (Lagos time) the day's reading arrives. Tap it to open this page and tick it off. Changed the time? Subscribe again, and unsubscribe from the old one in ntfy.`))
     : h('p', null, `Phone reminders go out for challenges whose Day 1 is the 1st of a month in 2027, so everyone on the same pace reads together. Yours starts on ${nice(p.start, { day: 'numeric', month: 'long', year: 'numeric' })}. To get them, choose a Day 1 on the 1st in `, h('a', { href: '#challenges' }, 'Challenges'), '.');
   const side = h('div', { class: 'qrside' }, qrSvg(syncUrl(p), 'QR code: open this plan on your phone'),
     h('p', { class: 'small muted' }, 'Scan with your phone camera to copy your plan and ticks to the phone, then follow the steps there. Scan again any time to bring the phone up to date.'));
