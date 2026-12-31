@@ -110,6 +110,8 @@ def planner_link(day, month, edition):
         return f"{PLANNER}november.html#day-{day['day']}"
     if month == "December 2026":
         return f"{PLANNER}#day-{day['day']}-{edition}"
+    if month == "January 2027":
+        return f"{PLANNER}january.html#day-{day['day']}"
     return PLANNER
 
 
